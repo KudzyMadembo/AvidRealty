@@ -50,7 +50,7 @@ export default function InvestmentApproach() {
       </section>
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 className="text-center font-serif text-3xl text-navy-900 sm:text-4xl">Target Markets &amp; Acquisitions Criteria</h2>
+          <h2 className="text-center font-serif text-3xl text-navy-900 sm:text-4xl">Target Markets &amp; Acquisition Criteria</h2>
           <div className="mt-14 grid gap-8 lg:grid-cols-3">
             <div className="rounded-2xl border border-navy-900/5 bg-white p-8 shadow-sm sm:p-10">
               <h3 className="font-serif text-xl text-navy-900 sm:text-2xl">Sunbelt Markets</h3>
