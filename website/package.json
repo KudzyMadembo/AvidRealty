@@ -11,6 +11,7 @@
     "assets": "node scripts/integrate-assets.mjs",
     "logo": "python scripts/update-logo.py",
     "pages": "node scripts/download-page-images.mjs",
+    "heroes": "node scripts/download-hero-images.mjs",
     "blogs": "node scripts/extract-blogs.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

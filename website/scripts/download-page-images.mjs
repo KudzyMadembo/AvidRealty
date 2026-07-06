@@ -28,7 +28,7 @@ function resize(input, output, width) {
   return size;
 }
 
-// Page heroes sourced only from Avid-owned assets in public/ (properties, hero, webinars).
+// Page heroes from Avid-owned assets. Homepage carousel: npm run heroes
 const pageSources = {
   'about.jpg': join(portfolio, 'terraces-perkins-rowe.jpg'),
   'why-avid.jpg': join(pub, 'hero.jpg'),
@@ -47,9 +47,6 @@ const pageSources = {
   'contact.jpg': join(portfolio, 'pines-at-woodcreek.jpg'),
   'research.jpg': join(broadmoor, 'broadmoor.jpg'),
   'home-platform.jpg': join(portfolio, 'pearl-at-midtown.jpg'),
-  'home-hero-1.jpg': join(portfolio, 'terraces-perkins-rowe.jpg'),
-  'home-hero-2.jpg': join(portfolio, 'auxo-at-memorial.jpg'),
-  'home-hero-3.jpg': join(portfolio, 'reserve-at-heritage.jpg'),
 };
 
 for (const [file, source] of Object.entries(pageSources)) {
