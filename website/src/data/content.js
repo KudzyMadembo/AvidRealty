@@ -426,52 +426,25 @@ export const aboutOverview = {
   },
 };
 
-export const whyAvidPage = {
-  strategicAdvantages: {
-    heading: 'Strategic Advantages',
-    lead: 'Avid offers a variety of strategic advantages designed to protect capital and deliver superior risk-adjusted returns.',
-    items: [
-      { title: 'Seasoned Management Team', icon: 'users' },
-      {
-        title: 'Institutional-Quality Operations',
-        description: 'Asset management and operations executed to institutional standards.',
-        icon: 'building',
-      },
-      {
-        title: 'Sponsor–Investor Alignment',
-        description: 'Meaningful sponsor co-investment alongside our Investor-Partners.',
-        icon: 'handshake',
-      },
-      {
-        title: 'Attractive Cost Basis Focus',
-        description: 'Laser focus on acquiring assets at compelling valuations.',
-        icon: 'target',
-      },
-      {
-        title: 'Radical Integrity & Transparency',
-        description: 'Institutional-quality reporting and open communication.',
-        icon: 'shield',
-      },
-    ],
-  },
+export const whyAvidContent = {
+  strategicAdvantages:
+    'Avid offers a variety of strategic advantages: Seasoned management team; Institutional-quality asset management and operations; Alignment between sponsor and investors, with meaningful sponsor co-investment; Laser focus on buying assets at attractive cost bases; and Radical integrity with Transparency.',
+  paragraphs: [
+    'Avid combines Wall Street-quality investment analysis with experienced real estate operations. Our leadership team brings decades of experience across acquisitions, asset management, accounting, capital markets, construction, and property operations, having collectively managed billions of dollars of multifamily real estate and thousands of apartment units. Every investment undergoes extensive financial modeling, market research, demographic analysis, operational due diligence, and downside stress testing before capital is committed.',
+    'Equally important, our interests remain closely aligned with those of our investors. We typically invest meaningful sponsor capital alongside our partners, maintain institutional-quality reporting and transparency, and structure our economics so that the majority of our compensation is earned only after delivering strong investment performance. Our objective is not simply to acquire apartments—it is to build long-term partnerships by consistently delivering disciplined execution, protecting capital, and generating superior risk-adjusted returns across market cycles.',
+  ],
   pillars: [
     {
       title: 'World Class Team',
       body: 'Avid Realty Partners is led by an experienced management team that has decades of experience in and out of the commercial real estate realm. Founder Craig Berger — a CPA, CFA, and former award-winning Wall Street equities analyst — has assembled an institutional leadership team that ran portfolios totaling billions of dollars and many thousands of multifamily units at both public (REIT) and private real estate investment firms. Our experienced leadership brings best-in-class analytics, underwriting, asset management, risk management, reporting, compliance, and more to commercial real estate investing — with more than $8M of Sponsor capital co-invested alongside our firm\'s Investor-Partners.',
-      icon: 'users',
-      highlight: '$8M+ Sponsor Co-Invested',
     },
     {
       title: 'Buying Below Replacement Cost',
       body: 'Avid management believes there is currently a rare opportunity to acquire institutional-quality multifamily properties at low valuations well below replacement cost. These dynamics are driven by a massive post-Covid supply wave, choppier operational dynamics hitting top- and bottom-line results, the after-effects of a multifamily asset price bubble with many owners buying at peak valuations in 2020–2023, and refinance-related distress from elevated interest rates. All of these factors are combining to create discounted pricing on high-quality assets — a rare buying window that will likely only last for the next 24–36 months.',
-      icon: 'trending',
-      highlight: '24–36 Month Window',
     },
     {
       title: 'Diversified Geographic Exposures with Sunbelt & Midwest Focus',
       body: 'We are growing a portfolio with diversified geographic exposures. That said, we do tend to focus most intensively on high-growth sunbelt states — Texas, Florida, North Carolina, South Carolina, Georgia, Arizona — plus select Midwest markets including Ohio, Tennessee, Missouri, and Indiana. We are particularly active in supply-impacted metros such as Dallas, Austin, Phoenix, Orlando, and Charlotte, where refinance distress and peak-cycle acquisitions by other owners create compelling entry points for disciplined buyers.',
-      icon: 'map',
-      showMarkets: true,
     },
   ],
 };
@@ -629,7 +602,7 @@ export const navLinks = [
   {
     label: 'About',
     children: [
-      { label: 'Home', path: '/' },
+      { label: 'Overview', path: '/' },
       { label: 'Why Avid Realty Partners', path: '/why-avid' },
       { label: 'Investment Approach', path: '/investment-approach' },
       { label: 'Track Record', path: '/track-record' },
