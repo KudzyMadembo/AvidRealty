@@ -61,17 +61,11 @@ export default function Home() {
             <h2 className="font-serif text-3xl text-navy-900 sm:text-4xl">
               A Real Estate Investment Platform
             </h2>
-            <p className="mt-6 leading-relaxed text-navy-800/70">
-              Avid Realty Partners proudly provides safe and secure housing that positively impacts our Residents&apos; Quality of Life, while generating robust risk-adjusted returns for our Investor-Partners, as well as personal fulfillment and professional growth for our Team Members.
-            </p>
-            {aboutOverview.intro.map((paragraph) => (
-              <p key={paragraph.slice(0, 48)} className="mt-4 leading-relaxed text-navy-800/70">
+            {aboutOverview.intro.map((paragraph, index) => (
+              <p key={paragraph.slice(0, 48)} className={`leading-relaxed text-navy-800/70 ${index === 0 ? 'mt-6' : 'mt-4'}`}>
                 {paragraph}
               </p>
             ))}
-            <p className="mt-4 leading-relaxed text-navy-800/70">
-              Avid Realty Partners offers deal-by-deal Limited Partner opportunities, a high yielding private credit note, and other investment products to meet a variety of client needs and structures. With a target of 15–30 multifamily acquisitions over the next 36 months, Avid is leveraging our proprietary acquisition pipeline, extreme property-level execution, and institutional reporting processes to buy at low prices in today&apos;s distressed environment.
-            </p>
             <Button to="/why-avid" variant="outline" className="mt-8">Learn More</Button>
           </div>
           <div className="relative">
