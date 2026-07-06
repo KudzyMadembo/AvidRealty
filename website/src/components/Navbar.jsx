@@ -11,7 +11,7 @@ export default function Navbar() {
   const [dropdown, setDropdown] = useState(null);
   const location = useLocation();
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => (path === '/' ? location.pathname === '/' : location.pathname === path);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">

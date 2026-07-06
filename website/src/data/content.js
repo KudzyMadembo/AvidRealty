@@ -591,10 +591,10 @@ export const reportContent = {
 };
 
 export const navLinks = [
+  { label: 'Home', path: '/' },
   {
     label: 'About',
     children: [
-      { label: 'Overview', path: '/' },
       { label: 'Why Avid Realty Partners', path: '/why-avid' },
       { label: 'Investment Approach', path: '/investment-approach' },
       { label: 'Track Record', path: '/track-record' },

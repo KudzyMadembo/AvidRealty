@@ -10,6 +10,7 @@ export default function Footer() {
   const media = navLinks.find((n) => n.label === 'Media')?.children ?? [];
 
   const learnMore = [
+    { label: 'Home', path: '/' },
     { label: 'Portfolio', path: '/portfolio' },
     { label: 'Research', path: '/research' },
     { label: 'Careers', path: '/careers' },
