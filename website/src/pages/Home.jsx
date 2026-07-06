@@ -72,7 +72,7 @@ export default function Home() {
             <p className="mt-4 leading-relaxed text-navy-800/70">
               Avid Realty Partners offers deal-by-deal Limited Partner opportunities, a high yielding private credit note, and other investment products to meet a variety of client needs and structures. With a target of 15–30 multifamily acquisitions over the next 36 months, Avid is leveraging our proprietary acquisition pipeline, extreme property-level execution, and institutional reporting processes to buy at low prices in today&apos;s distressed environment.
             </p>
-            <Button to="/about" variant="outline" className="mt-8">Learn More</Button>
+            <Button to="/why-avid" variant="outline" className="mt-8">Learn More</Button>
           </div>
           <div className="relative">
             <img src={images.homePlatform} alt="Luxury multifamily apartment community" className="rounded-2xl shadow-2xl" />

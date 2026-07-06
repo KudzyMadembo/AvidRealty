@@ -13,13 +13,8 @@ export const pageSeo = {
   '/': {
     title: 'Avid Realty Partners | Multifamily Real Estate Investment Platform',
     description:
-      'Invest in sunbelt multifamily with Avid Realty Partners. $300M+ assets acquired, $500M–$1B deployment target, and a selective acquisition platform.',
+      'Invest in sunbelt multifamily with Avid Realty Partners. $300M+ assets acquired and a selective acquisition platform.',
     keywords: 'multifamily investment platform, real estate syndication, Avid Realty Partners, passive real estate income',
-  },
-  '/about': {
-    title: 'About Avid Realty Partners',
-    description:
-      'Avid Realty Partners acquires institutional-quality multifamily communities in high-growth U.S. markets with $300M+ acquired, 2,500+ units, and seven full-cycle exits averaging 25%+ IRR.',
   },
   '/why-avid': {
     title: 'Why Avid Realty Partners | Competitive Advantages',

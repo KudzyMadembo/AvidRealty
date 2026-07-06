@@ -107,13 +107,6 @@ export const heroSlides = [
     image: pageAssets.homeHero1,
   },
   {
-    title: '$500M–$1B Target Deployment',
-    subtitle: '20–40 multifamily acquisitions over the next 24–36 months',
-    cta: 'Contact Us',
-    link: '/invest',
-    image: pageAssets.homeHero2,
-  },
-  {
     title: 'Repeatable and Programmatic Acquisition Platform',
     subtitle: 'Relentless focus on asset-level execution',
     cta: 'View Portfolio',
@@ -263,9 +256,9 @@ export const currentInvestments = [
 ];
 
 export const exitedInvestments = [
-  { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80' },
-  { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80' },
-  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: 'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=80' },
+  { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: propertyAssets.auxo },
+  { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: propertyAssets.reserve },
+  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.regency },
 ];
 
 export const otherExits = [
@@ -434,7 +427,6 @@ export const investmentThesis = {
   headline: 'A Rare Buying Opportunity',
   summary:
     'Avid believes there is currently a rare opportunity to acquire institutional-quality multifamily properties below replacement cost, driven by a massive supply wave, owners who bought at peak 2020–2023 valuations, refinancing distress from elevated interest rates, and discounted pricing on high-quality assets.',
-  deploymentTarget: '$500M–$1B across 20–40 multifamily acquisitions over the next 24–36 months.',
 };
 
 export const targetMarkets = {
@@ -498,28 +490,28 @@ export const videos = [
     title: 'Inflation, Geo Politics, and Multifamily Trends',
     date: 'October 13, 2023',
     description: 'Craig Berger and Jim McCarthy deep dive into recent inflation trends, geopolitical impacts, and multifamily market dynamics.',
-    thumbnail: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80',
+    thumbnail: webinarAssets.cash50k,
     duration: '11:39',
   },
   {
     title: 'Inflation Surges Beyond FED\'s Expectations: Interest Rates and Economic Forecasts',
     date: 'September 29, 2023',
     description: 'Inflation is turning up the heat, surpassing even the FED\'s expectations. Analysis of CPI data and implications for multifamily investors.',
-    thumbnail: 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80',
+    thumbnail: propertyAssets.pearl,
     duration: '6:45',
   },
   {
     title: '2023 Banking Crisis, 10-Year Treasury, Where is Smart Money Going?',
     date: 'March 28, 2023',
     description: 'Deep dive into the banking crisis, treasury rates, and where institutional capital is deploying in multifamily real estate.',
-    thumbnail: 'https://images.unsplash.com/photo-1560520653-9a0de4b45d14?w=600&q=80',
+    thumbnail: propertyAssets.regency,
     duration: '4:32',
   },
   {
     title: 'Inflation, Multifamily Real Estate Investing, High-Interest Rates, & 2023 Outlook',
     date: 'December 16, 2022',
     description: 'The true story behind PPI & CPI numbers, how Fed actions got us here, and the financial outlook for multifamily in 2023.',
-    thumbnail: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80',
+    thumbnail: propertyAssets.terraces,
     duration: '6:19',
   },
 ];
@@ -577,7 +569,6 @@ export const navLinks = [
   {
     label: 'About',
     children: [
-      { label: 'Overview', path: '/about' },
       { label: 'Why Avid Realty Partners', path: '/why-avid' },
       { label: 'Investment Approach', path: '/investment-approach' },
       { label: 'Track Record', path: '/track-record' },

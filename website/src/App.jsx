@@ -1,7 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import About from './pages/About';
 import WhyAvid from './pages/WhyAvid';
 import InvestmentApproach from './pages/InvestmentApproach';
 import TrackRecord from './pages/TrackRecord';
@@ -27,7 +26,6 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
         <Route path="why-avid" element={<WhyAvid />} />
         <Route path="investment-approach" element={<InvestmentApproach />} />
         <Route path="track-record" element={<TrackRecord />} />
