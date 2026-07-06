@@ -4,9 +4,9 @@ import { heroSlides, stats, advantages, testimonials, images } from '../data/con
 import Button from '../components/Button';
 import StatsBar from '../components/StatsBar';
 import Newsletter from '../components/Newsletter';
-import { BarChart3, Shield, Target, MapPin, Percent, Quote } from 'lucide-react';
+import { BarChart3, Shield, Target, MapPin, TrendingUp, Briefcase, Quote } from 'lucide-react';
 
-const icons = { chart: BarChart3, shield: Shield, target: Target, map: MapPin, percent: Percent };
+const icons = { chart: BarChart3, shield: Shield, target: Target, map: MapPin, trending: TrendingUp, briefcase: Briefcase };
 
 export default function Home() {
   const [slide, setSlide] = useState(0);
@@ -82,10 +82,7 @@ export default function Home() {
       <section className="bg-cream-100 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="text-center">
-            <h2 className="font-serif text-3xl text-navy-900 sm:text-4xl">Our Competitive Advantages</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-navy-800/60">
-              Institutional sophistication meets sunbelt multifamily expertise.
-            </p>
+            <h2 className="font-serif text-3xl text-navy-900 sm:text-4xl">Why Investors Win with Avid Realty Partners</h2>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {advantages.map((adv) => {

@@ -10,7 +10,6 @@ export default function Footer() {
   const media = navLinks.find((n) => n.label === 'Media')?.children ?? [];
 
   const learnMore = [
-    { label: 'Investment Opportunities', path: '/investment-opportunities' },
     { label: 'Portfolio', path: '/portfolio' },
     { label: 'Research', path: '/research' },
     { label: 'Careers', path: '/careers' },
@@ -23,9 +22,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 items-start gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-8">
           {/* Brand */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
-            <LogoLink className="mb-3" size="sm" />
-            <p className="max-w-xs text-sm leading-relaxed text-white/50">
-              Multifamily investment platform with institutional analytics and sunbelt expertise.
+            <LogoLink className="mb-4" size="lg" />
+            <p className="max-w-sm text-sm leading-relaxed text-white/50">
+              Founded by a multi-award-winning Wall Street equities analyst turned entrepreneur and operations expert, Avid Realty Partners brings high-powered analytics, risk management, and institutional sophistication to Commercial Real Estate investing, allowing us to deliver robust risk-adjusted returns to Investors.
             </p>
             <SocialLinks className="mt-4" />
           </div>

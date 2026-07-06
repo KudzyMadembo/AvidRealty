@@ -6,7 +6,6 @@ import WhyAvid from './pages/WhyAvid';
 import InvestmentApproach from './pages/InvestmentApproach';
 import TrackRecord from './pages/TrackRecord';
 import Team from './pages/Team';
-import InvestmentOpportunities from './pages/InvestmentOpportunities';
 import Portfolio from './pages/Portfolio';
 import Careers from './pages/Careers';
 import Blog from './pages/Blog';
@@ -33,7 +32,6 @@ export default function App() {
         <Route path="investment-approach" element={<InvestmentApproach />} />
         <Route path="track-record" element={<TrackRecord />} />
         <Route path="team" element={<Team />} />
-        <Route path="investment-opportunities" element={<InvestmentOpportunities />} />
         <Route path="portfolio" element={<Portfolio />} />
         <Route path="careers" element={<Careers />} />
         <Route path="blog" element={<Blog />} />

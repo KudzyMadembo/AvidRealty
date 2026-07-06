@@ -23,7 +23,6 @@ export default function InvestmentApproach() {
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="font-serif text-3xl text-navy-900 sm:text-4xl">{investmentThesis.headline}</h2>
           <p className="mt-8 text-lg leading-relaxed text-navy-800/75 sm:text-xl">{investmentThesis.summary}</p>
-          <p className="mt-6 text-base font-medium text-gold-600 sm:text-lg">{investmentThesis.deploymentTarget}</p>
         </div>
       </section>
       <section className="bg-cream-100 py-20">

@@ -1,4 +1,7 @@
-export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+export const asset = (path) => {
+  const encoded = path.replace(/^\//, '').split('/').map(encodeURIComponent).join('/');
+  return `${import.meta.env.BASE_URL}${encoded}`;
+};
 
 export const brandAssets = {
   logo: asset('logo.png'),
@@ -21,7 +24,6 @@ export const pageAssets = {
   investmentApproach: asset('pages/investment-approach.jpg'),
   trackRecord: asset('pages/track-record.jpg'),
   team: asset('pages/team.jpg'),
-  investmentOpportunities: asset('pages/investment-opportunities.jpg'),
   portfolio: asset('pages/portfolio.jpg'),
   careers: asset('pages/careers.jpg'),
   thinkBig: asset('pages/think-big.jpg'),
@@ -40,8 +42,13 @@ export const pageAssets = {
 };
 
 export const teamAssets = {
-  craig: asset('team/craig-berger.jpg'),
-  craigLg: asset('team/craig-berger-lg.jpg'),
+  craig: asset('team/craig-berger.png'),
+  craigLg: asset('team/craig-berger.png'),
+  maryTucker: asset('team/mary-tucker.png'),
+  eddyBoudiwan: asset('team/eddy-boudiwan.png'),
+  luisHernandez: asset('team/luis-hernandez.png'),
+  omarMoreno: asset('team/omar-moreno.jpg'),
+  jeffFeldman: asset('team/jeff-feldman.png'),
 };
 
 export const webinarAssets = {

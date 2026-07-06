@@ -16,7 +16,6 @@ const images = {
   'investment-approach.jpg': `https://images.unsplash.com/photo-1551288049-bebda4e38f71?${HD}`,
   'track-record.jpg': `https://images.unsplash.com/photo-1460925895917-afdab827c52f?${HD}`,
   'team.jpg': `https://images.unsplash.com/photo-1522071820081-009f0129c71c?${HD}`,
-  'investment-opportunities.jpg': `https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?${HD}`,
   'portfolio.jpg': `https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?${HD}`,
   'careers.jpg': `https://images.unsplash.com/photo-1600880292203-757bb62b4baf?${HD}`,
   'think-big.jpg': `https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?${HD}`,

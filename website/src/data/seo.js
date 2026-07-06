@@ -17,9 +17,9 @@ export const pageSeo = {
     keywords: 'multifamily investment platform, real estate syndication, Avid Realty Partners, passive real estate income',
   },
   '/about': {
-    title: 'About Avid Realty Partners | Founder & Overview',
+    title: 'About Avid Realty Partners',
     description:
-      'Founded by Craig Berger, CPA/CFA, in 2015, Avid Realty Partners has acquired 2,500+ multifamily units totaling $300M+ across seven full-cycle exits.',
+      'Avid Realty Partners acquires institutional-quality multifamily communities in high-growth U.S. markets with $300M+ acquired, 2,500+ units, and seven full-cycle exits averaging 25%+ IRR.',
   },
   '/why-avid': {
     title: 'Why Avid Realty Partners | Competitive Advantages',
@@ -40,11 +40,6 @@ export const pageSeo = {
     title: 'Meet the Avid Team | Leadership & Professionals',
     description:
       'Meet Craig Berger and the Avid Realty Partners leadership team with decades of real estate, Wall Street, and institutional experience.',
-  },
-  '/investment-opportunities': {
-    title: 'Investment Opportunities | Multifamily LP & 1031 Options',
-    description:
-      'Contact Avid Realty Partners to learn about multifamily LP, promissory note, 1031, and fund investment options for accredited investors.',
   },
   '/portfolio': {
     title: 'Portfolio | Current & Exited Multifamily Properties',

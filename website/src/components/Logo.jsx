@@ -7,6 +7,7 @@ export default function Logo({ variant = 'full', size = 'md', className = '' }) 
   const sizes = {
     sm: 'h-11 w-auto sm:h-12',
     md: 'h-[3.75rem] w-auto sm:h-[4.25rem]',
+    lg: 'h-[4.5rem] w-auto sm:h-[5.25rem]',
   };
 
   if (variant === 'icon') {

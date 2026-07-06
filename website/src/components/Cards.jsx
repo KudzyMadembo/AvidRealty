@@ -83,14 +83,50 @@ export function BlogCard({ post }) {
   );
 }
 
-export function TeamCard({ member }) {
-  return (
-    <div className="text-center">
-      <div className="mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-cream-100 shadow-lg">
-        <img src={member.image} alt={member.name} className="h-full w-full object-cover" />
-      </div>
+export function TeamCard({ member, onSelect }) {
+  const position = member.imagePosition ?? '50% 20%';
+  const scale = member.imageScale ?? 1;
+  const clickable = Boolean(member.bio && onSelect);
+
+  const photo = (
+    <div className={`mx-auto h-40 w-40 overflow-hidden rounded-full border-4 border-cream-100 shadow-lg ${clickable ? 'transition-shadow group-hover:shadow-xl group-hover:ring-2 group-hover:ring-gold-400/40' : ''}`}>
+      <img
+        src={member.image}
+        alt={member.name}
+        className="h-full w-full object-cover bg-cream-50"
+        style={{
+          objectPosition: position,
+          transform: scale !== 1 ? `scale(${scale})` : undefined,
+          transformOrigin: position,
+        }}
+      />
+    </div>
+  );
+
+  const content = (
+    <>
+      {photo}
       <h3 className="mt-4 font-serif text-lg text-navy-900">{member.name}</h3>
       <p className="text-sm text-navy-800/60">{member.title}</p>
-    </div>
+      {clickable && (
+        <p className="mt-2 text-xs font-medium uppercase tracking-wider text-gold-500 opacity-0 transition-opacity group-hover:opacity-100">
+          View Bio
+        </p>
+      )}
+    </>
+  );
+
+  if (!clickable) {
+    return <div className="text-center">{content}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(member.bio)}
+      className="group w-full cursor-pointer text-center transition-transform hover:-translate-y-0.5"
+    >
+      {content}
+    </button>
   );
 }
