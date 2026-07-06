@@ -10,6 +10,7 @@ const pages = join(pub, 'pages');
 const properties = join(pub, 'properties');
 const portfolio = join(properties, 'Terrence Peekins row');
 const woodglen = join(properties, 'Woodglen Village');
+const reserveHeritage = join(properties, 'The Reserve at Heritage');
 const broadmoor = join(properties, 'Breadmore');
 const webinars = join(pub, 'webinars');
 
@@ -35,7 +36,7 @@ const pageSources = {
   'investment-approach.jpg': join(portfolio, 'pearl-at-midtown.jpg'),
   'track-record.jpg': join(woodglen, 'front 07-06-26.jpg'),
   'team.jpg': join(portfolio, 'pines-at-woodcreek.jpg'),
-  'portfolio.jpg': join(portfolio, 'reserve-at-heritage.jpg'),
+  'portfolio.jpg': join(reserveHeritage, 'reserve-at-heritage.jpg'),
   'careers.jpg': join(portfolio, 'auxo-at-memorial.jpg'),
   'think-big.jpg': join(pub, 'hero.jpg'),
   'report.jpg': join(webinars, '50k-cash.jpg'),
