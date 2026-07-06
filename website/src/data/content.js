@@ -478,11 +478,12 @@ export const acquisitionCriteria = {
 };
 
 export const riskFramework = [
-  'Conservative leverage with a preference for agency debt (Fannie Mae / Freddie Mac)',
+  'Conservative leverage with a preference for Agency debt (Fannie Mae / Freddie Mac)',
+  'Fixed and/or capped debt structures',
   'Geographic and asset diversification across target markets',
   'Rigorous demographic and submarket screening',
-  'JV partner approval rights on major decisions',
-  'Fixed and capped debt structures where possible',
+  'Focus on acquiring assets at attractive cost bases',
+  'Intensive asset-level execution',
 ];
 
 export const investmentOpportunityTypes = [
