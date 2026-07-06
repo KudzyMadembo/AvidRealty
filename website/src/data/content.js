@@ -113,6 +113,14 @@ export const heroSlides = [
     link: '/portfolio',
     image: pageAssets.homeHero3,
   },
+  {
+    title: 'Very Focused on Low Cost Basis',
+    subtitle:
+      'Avid is focused on acquiring 20-40 assets at very attractive Cost Bases in the next 3 years',
+    cta: 'Our Approach',
+    link: '/investment-approach',
+    image: pageAssets.homeHero2,
+  },
 ];
 
 export const advantages = [
@@ -256,8 +264,8 @@ export const currentInvestments = [
 ];
 
 export const exitedInvestments = [
-  { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: propertyAssets.auxo },
-  { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: propertyAssets.reserve },
+  { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: propertyAssets.woodglen },
+  { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: propertyAssets.broadmoor },
   { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.regency },
 ];
 

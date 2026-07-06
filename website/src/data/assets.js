@@ -9,13 +9,17 @@ export const brandAssets = {
   hero: asset('hero.jpg'),
 };
 
+const portfolioDir = 'properties/Terrence Peekins row';
+
 export const propertyAssets = {
-  auxo: asset('properties/auxo-at-memorial.jpg'),
-  pearl: asset('properties/pearl-at-midtown.jpg'),
-  pines: asset('properties/pines-at-woodcreek.jpg'),
-  regency: asset('properties/regency-st-louis.jpg'),
-  reserve: asset('properties/reserve-at-heritage.jpg'),
-  terraces: asset('properties/terraces-perkins-rowe.jpg'),
+  auxo: asset(`${portfolioDir}/auxo-at-memorial.jpg`),
+  pearl: asset(`${portfolioDir}/pearl-at-midtown.jpg`),
+  pines: asset(`${portfolioDir}/pines-at-woodcreek.jpg`),
+  regency: asset(`${portfolioDir}/regency-st-louis.jpg`),
+  reserve: asset(`${portfolioDir}/reserve-at-heritage.jpg`),
+  terraces: asset(`${portfolioDir}/terraces-perkins-rowe.jpg`),
+  woodglen: asset('properties/Woodglen Village/front 07-06-26.jpg'),
+  broadmoor: asset('properties/Breadmore/broadmoor.jpg'),
 };
 
 export const pageAssets = {
