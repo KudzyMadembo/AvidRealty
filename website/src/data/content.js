@@ -607,7 +607,6 @@ export const navLinks = [
     children: [
       { label: 'Think Big Savvy Investors', path: '/think-big' },
       { label: '2023 Mid-Market Outlook', path: '/report' },
-      { label: 'Webinar Replay', path: '/webinar-replay' },
       { label: 'Blog', path: '/blog' },
       { label: 'News', path: '/news' },
       { label: 'Videos', path: '/videos' },

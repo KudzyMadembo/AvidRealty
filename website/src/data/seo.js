@@ -56,8 +56,8 @@ export const pageSeo = {
     description: 'Latest news and acquisition announcements from Avid Realty Partners.',
   },
   '/videos': {
-    title: 'Videos & Webinars | Multifamily Market Analysis',
-    description: 'Watch Avid Realty Partners webinars on inflation, multifamily trends, and investment strategy.',
+    title: 'Videos | Multifamily Market Analysis',
+    description: 'Watch Avid Realty Partners videos on inflation, multifamily trends, and investment strategy.',
   },
   '/research': {
     title: 'Research | Market Intelligence & Analysis',
@@ -79,10 +79,6 @@ export const pageSeo = {
   '/report': {
     title: '2023 Mid-Market Outlook | Free Multifamily Report',
     description: 'Download Avid Realty Partners 2023 Mid-Market Outlook on economy, recession risk, and multifamily fundamentals.',
-  },
-  '/webinar-replay': {
-    title: 'Webinar Replay | Multifamily Investment Education',
-    description: 'Watch Avid Realty Partners webinar replays on accounting, underwriting, and multifamily investing.',
   },
   '/privacy': {
     title: 'Privacy Policy | Avid Realty Partners',

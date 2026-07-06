@@ -16,7 +16,6 @@ import Contact from './pages/Contact';
 import Invest from './pages/Invest';
 import ThinkBig from './pages/ThinkBig';
 import Report from './pages/Report';
-import WebinarReplay from './pages/WebinarReplay';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 
@@ -40,7 +39,6 @@ export default function App() {
         <Route path="invest" element={<Invest />} />
         <Route path="think-big" element={<ThinkBig />} />
         <Route path="report" element={<Report />} />
-        <Route path="webinar-replay" element={<WebinarReplay />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
       </Route>
