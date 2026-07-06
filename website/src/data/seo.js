@@ -55,10 +55,6 @@ export const pageSeo = {
     title: 'News | Avid Realty Partners Press & Announcements',
     description: 'Latest news and acquisition announcements from Avid Realty Partners.',
   },
-  '/videos': {
-    title: 'Videos | Multifamily Market Analysis',
-    description: 'Watch Avid Realty Partners videos on inflation, multifamily trends, and investment strategy.',
-  },
   '/research': {
     title: 'Research | Market Intelligence & Analysis',
     description: 'Proprietary multifamily and economic research from Avid Realty Partners.',

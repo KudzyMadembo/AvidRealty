@@ -43,7 +43,6 @@ const pageSources = {
   'webinar.jpg': join(webinars, '50k-cash.jpg'),
   'blog.jpg': join(portfolio, 'pearl-at-midtown.jpg'),
   'news.jpg': join(pub, 'hero.jpg'),
-  'videos.jpg': join(webinars, '50k-cash.jpg'),
   'contact.jpg': join(portfolio, 'pines-at-woodcreek.jpg'),
   'research.jpg': join(broadmoor, 'broadmoor.jpg'),
   'home-platform.jpg': join(portfolio, 'pearl-at-midtown.jpg'),

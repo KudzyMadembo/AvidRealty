@@ -35,7 +35,6 @@ export const pageAssets = {
   webinar: asset('pages/webinar.jpg'),
   blog: asset('pages/blog.jpg'),
   news: asset('pages/news.jpg'),
-  videos: asset('pages/videos.jpg'),
   contact: asset('pages/contact.jpg'),
   research: asset('pages/research.jpg'),
   homePlatform: asset('pages/home-platform.jpg'),

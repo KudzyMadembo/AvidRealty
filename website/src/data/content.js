@@ -77,7 +77,6 @@ export const images = {
   webinar: pageAssets.webinar,
   blog: pageAssets.blog,
   news: pageAssets.news,
-  videos: pageAssets.videos,
   contact: pageAssets.contact,
   research: pageAssets.research,
   homePlatform: pageAssets.homePlatform,
@@ -510,37 +509,6 @@ export const webinarReplays = [
   },
 ];
 
-export const videos = [
-  {
-    title: 'Inflation, Geo Politics, and Multifamily Trends',
-    date: 'October 13, 2023',
-    description: 'Craig Berger and Jim McCarthy deep dive into recent inflation trends, geopolitical impacts, and multifamily market dynamics.',
-    thumbnail: webinarAssets.cash50k,
-    duration: '11:39',
-  },
-  {
-    title: 'Inflation Surges Beyond FED\'s Expectations: Interest Rates and Economic Forecasts',
-    date: 'September 29, 2023',
-    description: 'Inflation is turning up the heat, surpassing even the FED\'s expectations. Analysis of CPI data and implications for multifamily investors.',
-    thumbnail: propertyAssets.pearl,
-    duration: '6:45',
-  },
-  {
-    title: '2023 Banking Crisis, 10-Year Treasury, Where is Smart Money Going?',
-    date: 'March 28, 2023',
-    description: 'Deep dive into the banking crisis, treasury rates, and where institutional capital is deploying in multifamily real estate.',
-    thumbnail: propertyAssets.regency,
-    duration: '4:32',
-  },
-  {
-    title: 'Inflation, Multifamily Real Estate Investing, High-Interest Rates, & 2023 Outlook',
-    date: 'December 16, 2022',
-    description: 'The true story behind PPI & CPI numbers, how Fed actions got us here, and the financial outlook for multifamily in 2023.',
-    thumbnail: propertyAssets.terraces,
-    duration: '6:19',
-  },
-];
-
 export const thinkBigContent = {
   headline: 'Discover the Power of Thinking Big',
   subheadline: 'Navigating The US Real Estate Market: Opportunities and Risks',
@@ -609,7 +577,6 @@ export const navLinks = [
       { label: '2023 Mid-Market Outlook', path: '/report' },
       { label: 'Blog', path: '/blog' },
       { label: 'News', path: '/news' },
-      { label: 'Videos', path: '/videos' },
     ],
   },
   { label: 'Contact Us', path: '/contact' },
