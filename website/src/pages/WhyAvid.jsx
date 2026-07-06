@@ -1,6 +1,6 @@
 import PageHero from '../components/PageHero';
 import Newsletter from '../components/Newsletter';
-import { images } from '../data/content';
+import { images, aboutOverview } from '../data/content';
 
 export default function WhyAvid() {
   return (
@@ -11,6 +11,11 @@ export default function WhyAvid() {
           <p className="mx-auto max-w-3xl text-center text-lg text-navy-800/70">
             Avid offers a variety of strategic advantages: Seasoned management team; Institutional-quality asset management and operations; Alignment between sponsor and investors, with meaningful sponsor co-investment; Laser focus on buying assets at attractive cost bases; and Radical integrity with Transparency.
           </p>
+          <div className="mx-auto mt-10 max-w-3xl space-y-6 leading-relaxed text-navy-800/75">
+            {aboutOverview.differentiators.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
+          </div>
           <div className="mt-16 grid gap-10 lg:grid-cols-2">
             <div className="rounded-2xl border border-navy-900/5 bg-white p-10 shadow-sm">
               <h3 className="font-serif text-2xl text-navy-900">World Class Team</h3>
