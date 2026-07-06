@@ -51,10 +51,6 @@ export const pageSeo = {
     description:
       'Market outlooks, multifamily investing insights, and economic analysis from Avid Realty Partners leadership.',
   },
-  '/events': {
-    title: 'Events | Avid Realty Partners',
-    description: 'Upcoming conferences and events featuring Avid Realty Partners.',
-  },
   '/news': {
     title: 'News | Avid Realty Partners Press & Announcements',
     description: 'Latest news and acquisition announcements from Avid Realty Partners.',

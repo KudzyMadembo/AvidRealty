@@ -76,7 +76,6 @@ export const images = {
   report: pageAssets.report,
   webinar: pageAssets.webinar,
   blog: pageAssets.blog,
-  events: pageAssets.events,
   news: pageAssets.news,
   videos: pageAssets.videos,
   contact: pageAssets.contact,
@@ -400,14 +399,6 @@ export const researchItems = [
   { title: 'Three Trends', description: 'Key market trends shaping multifamily opportunity in secondary and tertiary growth markets.' },
 ];
 
-export const events = [
-  {
-    title: 'FactRight RIA Spring Due Diligence Conference',
-    date: 'March 2024',
-    location: 'National Conference',
-    description: 'Avid Realty Partners presenting at the premier RIA due diligence conference.',
-  },
-];
 
 export const aboutOverview = {
   title: 'About Avid Realty Partners',
@@ -618,7 +609,6 @@ export const navLinks = [
       { label: '2023 Mid-Market Outlook', path: '/report' },
       { label: 'Webinar Replay', path: '/webinar-replay' },
       { label: 'Blog', path: '/blog' },
-      { label: 'Events', path: '/events' },
       { label: 'News', path: '/news' },
       { label: 'Videos', path: '/videos' },
     ],

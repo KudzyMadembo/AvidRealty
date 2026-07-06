@@ -9,7 +9,6 @@ import Portfolio from './pages/Portfolio';
 import Careers from './pages/Careers';
 import Blog from './pages/Blog';
 import BlogPostPage from './pages/BlogPostPage';
-import Events from './pages/Events';
 import News from './pages/News';
 import Videos from './pages/Videos';
 import Research from './pages/Research';
@@ -34,7 +33,6 @@ export default function App() {
         <Route path="careers" element={<Careers />} />
         <Route path="blog" element={<Blog />} />
         <Route path="blog/:slug" element={<BlogPostPage />} />
-        <Route path="events" element={<Events />} />
         <Route path="news" element={<News />} />
         <Route path="videos" element={<Videos />} />
         <Route path="research" element={<Research />} />

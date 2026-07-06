@@ -42,7 +42,6 @@ const pageSources = {
   'report.jpg': join(webinars, '50k-cash.jpg'),
   'webinar.jpg': join(webinars, '50k-cash.jpg'),
   'blog.jpg': join(portfolio, 'pearl-at-midtown.jpg'),
-  'events.jpg': join(portfolio, 'terraces-perkins-rowe.jpg'),
   'news.jpg': join(pub, 'hero.jpg'),
   'videos.jpg': join(webinars, '50k-cash.jpg'),
   'contact.jpg': join(portfolio, 'pines-at-woodcreek.jpg'),

@@ -34,7 +34,6 @@ export const pageAssets = {
   report: asset('pages/report.jpg'),
   webinar: asset('pages/webinar.jpg'),
   blog: asset('pages/blog.jpg'),
-  events: asset('pages/events.jpg'),
   news: asset('pages/news.jpg'),
   videos: asset('pages/videos.jpg'),
   contact: asset('pages/contact.jpg'),
