@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import Newsletter from '../components/Newsletter';
 import { BlogCard } from '../components/Cards';
+import BlogArticleBody from '../components/BlogArticleBody';
 import { blogPosts, images } from '../data/content';
 
 export default function Blog() {
@@ -36,11 +37,7 @@ export function BlogPost({ slug }) {
       <article className="py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <div className="text-sm text-navy-800/50">{post.date} · {post.author}</div>
-          <div className="prose prose-navy mt-8 max-w-none">
-            {post.content.split('\n\n').map((para) => (
-              <p key={para.slice(0, 40)} className="mb-4 leading-relaxed text-navy-800/70">{para}</p>
-            ))}
-          </div>
+          <BlogArticleBody post={post} />
           <Link to="/blog" className="mt-10 inline-block text-sm font-medium text-gold-500 hover:text-gold-600">
             ← Back to Blog
           </Link>

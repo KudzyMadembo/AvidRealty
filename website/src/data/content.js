@@ -22,29 +22,29 @@ function cleanBlogContent(content) {
 }
 
 const blogDates = {
+  '2026-economic-and-multifamily-outlook': 'December 30, 2025',
+  '2025-economic-and-multifamily-outlook': 'January 2, 2025',
+  '2024-mid-year-economic-and-multifamily-outlook': 'July 14, 2024',
   '2024-economic-and-multifamily-outlook': 'December 27, 2023',
-  '2024-mid-year-economic-and-multifamily-outlook': 'July 15, 2024',
-  'green-living-sustainable-multifamily-property-developments': 'November 1, 2023',
-  'why-millennials-are-rushing-to-invest-in-multifamily-properties-secrets-revealed': 'October 7, 2023',
-  'inflation-surges-beyond-fed-s-expectations-a-deeper-dive-into-interest-rates-and': 'September 29, 2023',
 };
 
 export const blogPosts = blogPostsFromAssets
   .map((post) => {
     const content = cleanBlogContent(post.content);
     const excerpt =
-      post.excerpt === post.title || post.excerpt.length < 40
-        ? `${content.slice(0, 240).trim()}…`
-        : post.excerpt;
+      post.excerpt && post.excerpt.length > 40 && post.excerpt !== post.title
+        ? post.excerpt
+        : `${content.slice(0, 240).trim()}…`;
     return {
       ...post,
       date: blogDates[post.slug] ?? post.date,
-      image: propertyAssets.pearl,
+      image: pageAssets.blog,
+      pdf: post.pdf ? asset(post.pdf.replace(/^\//, '')) : undefined,
       excerpt,
       content,
     };
   })
-  .sort((a, b) => new Date(b.date) - new Date(a.date));
+  .sort((a, b) => new Date(b.isoDate ?? b.date) - new Date(a.isoDate ?? a.date));
 
 export const site = {
   name: 'Avid Realty Partners',
@@ -112,9 +112,8 @@ export const heroSlides = [
     image: pageAssets.homeHero3,
   },
   {
-    title: 'Very Focused on Low Cost Basis',
-    subtitle:
-      'Avid is focused on acquiring 20-40 assets at very attractive Cost Bases in the next 3 years',
+    title: 'Focused on Acquiring Assets at the Right Cost Basis',
+    subtitle: '',
     cta: 'Our Approach',
     link: '/investment-approach',
     image: pageAssets.homeHero2,
@@ -564,19 +563,17 @@ export const navLinks = [
     label: 'About',
     children: [
       { label: 'Why Avid Realty Partners', path: '/why-avid' },
+      { label: 'Meet the Team', path: '/team' },
       { label: 'Investment Approach', path: '/investment-approach' },
       { label: 'Track Record', path: '/track-record' },
-      { label: 'Meet the Team', path: '/team' },
     ],
   },
   { label: 'Portfolio', path: '/portfolio' },
   {
     label: 'Media',
     children: [
-      { label: 'Think Big Savvy Investors', path: '/think-big' },
-      { label: '2023 Mid-Market Outlook', path: '/report' },
-      { label: 'Blog', path: '/blog' },
       { label: 'News', path: '/news' },
+      { label: 'Blog', path: '/blog' },
     ],
   },
   { label: 'Contact Us', path: '/contact' },

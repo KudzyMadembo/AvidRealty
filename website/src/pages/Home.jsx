@@ -37,7 +37,9 @@ export default function Home() {
           <h1 className="max-w-3xl font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
             {current.title}
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/70">{current.subtitle}</p>
+          {current.subtitle ? (
+            <p className="mt-4 max-w-xl text-lg text-white/70">{current.subtitle}</p>
+          ) : null}
           <div className="mt-8 flex flex-wrap gap-4">
             <Button to={current.link}>{current.cta}</Button>
             <Button to="/invest" variant="secondary">Invest with Us</Button>
