@@ -426,6 +426,56 @@ export const aboutOverview = {
   },
 };
 
+export const whyAvidPage = {
+  strategicAdvantages: {
+    heading: 'Strategic Advantages',
+    lead: 'Avid offers a variety of strategic advantages designed to protect capital and deliver superior risk-adjusted returns.',
+    items: [
+      { title: 'Seasoned Management Team', icon: 'users' },
+      {
+        title: 'Institutional-Quality Operations',
+        description: 'Asset management and operations executed to institutional standards.',
+        icon: 'building',
+      },
+      {
+        title: 'Sponsor–Investor Alignment',
+        description: 'Meaningful sponsor co-investment alongside our Investor-Partners.',
+        icon: 'handshake',
+      },
+      {
+        title: 'Attractive Cost Basis Focus',
+        description: 'Laser focus on acquiring assets at compelling valuations.',
+        icon: 'target',
+      },
+      {
+        title: 'Radical Integrity & Transparency',
+        description: 'Institutional-quality reporting and open communication.',
+        icon: 'shield',
+      },
+    ],
+  },
+  pillars: [
+    {
+      title: 'World Class Team',
+      body: 'Avid Realty Partners is led by an experienced management team that has decades of experience in and out of the commercial real estate realm. Founder Craig Berger — a CPA, CFA, and former award-winning Wall Street equities analyst — has assembled an institutional leadership team that ran portfolios totaling billions of dollars and many thousands of multifamily units at both public (REIT) and private real estate investment firms. Our experienced leadership brings best-in-class analytics, underwriting, asset management, risk management, reporting, compliance, and more to commercial real estate investing — with more than $8M of Sponsor capital co-invested alongside our firm\'s Investor-Partners.',
+      icon: 'users',
+      highlight: '$8M+ Sponsor Co-Invested',
+    },
+    {
+      title: 'Buying Below Replacement Cost',
+      body: 'Avid management believes there is currently a rare opportunity to acquire institutional-quality multifamily properties at low valuations well below replacement cost. These dynamics are driven by a massive post-Covid supply wave, choppier operational dynamics hitting top- and bottom-line results, the after-effects of a multifamily asset price bubble with many owners buying at peak valuations in 2020–2023, and refinance-related distress from elevated interest rates. All of these factors are combining to create discounted pricing on high-quality assets — a rare buying window that will likely only last for the next 24–36 months.',
+      icon: 'trending',
+      highlight: '24–36 Month Window',
+    },
+    {
+      title: 'Diversified Geographic Exposures with Sunbelt & Midwest Focus',
+      body: 'We are growing a portfolio with diversified geographic exposures. That said, we do tend to focus most intensively on high-growth sunbelt states — Texas, Florida, North Carolina, South Carolina, Georgia, Arizona — plus select Midwest markets including Ohio, Tennessee, Missouri, and Indiana. We are particularly active in supply-impacted metros such as Dallas, Austin, Phoenix, Orlando, and Charlotte, where refinance distress and peak-cycle acquisitions by other owners create compelling entry points for disciplined buyers.',
+      icon: 'map',
+      showMarkets: true,
+    },
+  ],
+};
+
 export const coreValues = [
   { title: 'Radical Integrity', description: 'Integrity is our most important company value — from Investor-Partners to Residents to how we underwrite every deal.' },
   { title: 'Institutional Discipline', description: 'Wall Street-grade analytics and risk management applied to every acquisition and asset management decision.' },
