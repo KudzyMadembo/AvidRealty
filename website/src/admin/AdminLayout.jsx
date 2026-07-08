@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Newspaper, FileText, Settings, LogOut, ExternalLink } from 'lucide-react';
-import { logout } from '../lib/adminAuth';
+import { getSessionUser, logout } from '../lib/adminAuth';
 import { LogoLink } from '../components/Logo';
 
 const nav = [
@@ -12,6 +12,7 @@ const nav = [
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const user = getSessionUser();
 
   const handleLogout = () => {
     logout();
@@ -24,6 +25,11 @@ export default function AdminLayout() {
         <div className="border-b border-white/10 p-6">
           <LogoLink className="!text-white" />
           <p className="mt-2 text-xs uppercase tracking-[0.18em] text-gold-400">Content Admin</p>
+          {user && (
+            <p className="mt-3 text-sm text-white/70">
+              Signed in as <span className="font-semibold text-white">{user.displayName}</span>
+            </p>
+          )}
         </div>
         <nav className="flex-1 space-y-1 p-4">
           {nav.map(({ to, label, icon: Icon, end }) => (
@@ -69,7 +75,7 @@ export default function AdminLayout() {
             <Link to="/admin" className="font-serif text-lg text-navy-900">Content Admin</Link>
           </div>
           <p className="hidden text-sm text-navy-800/50 lg:block">
-            Publish news and blog posts — changes go live after GitHub deploys (~2 min).
+            {user ? `${user.displayName} · ` : ''}Publish news and blog posts — changes go live after GitHub deploys (~2 min).
           </p>
           <div className="flex gap-2 lg:hidden">
             {nav.slice(0, 3).map(({ to, label }) => (

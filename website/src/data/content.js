@@ -49,10 +49,27 @@ function resolveBlogImage(post) {
   return asset(String(post.image).replace(/^\//, ''));
 }
 
+function firstTwoParagraphsFromPost(post) {
+  const fromSections = (post.sections ?? [])
+    .filter((s) => s.type === 'paragraph' && s.text?.trim())
+    .map((s) => s.text.trim())
+    .slice(0, 2);
+  if (fromSections.length) return fromSections;
+
+  return String(post.content ?? '')
+    .split(/\n\n+/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+}
+
 function enrichBlogPost(post) {
   const content = cleanBlogContent(post.content ?? buildPlainFromSections(post.sections));
-  const excerpt =
-    post.excerpt && post.excerpt.length > 40 && post.excerpt !== post.title
+  const isPdf = Boolean(post.pdf) || post.source === 'pdf';
+  const teaserParagraphs = isPdf ? firstTwoParagraphsFromPost({ ...post, content }) : [];
+  const excerpt = isPdf && teaserParagraphs.length
+    ? teaserParagraphs.join('\n\n')
+    : post.excerpt && post.excerpt.length > 40 && post.excerpt !== post.title
       ? post.excerpt
       : `${content.slice(0, 240).trim()}…`;
   return {
@@ -61,6 +78,7 @@ function enrichBlogPost(post) {
     image: resolveBlogImage(post),
     pdf: post.pdf ? asset(String(post.pdf).replace(/^\//, '')) : undefined,
     excerpt,
+    teaserParagraphs,
     content,
     readMinutes: post.readMinutes ?? estimateReadMinutes(content),
     source: post.source ?? (post.pdf ? 'pdf' : 'cms'),

@@ -8,6 +8,16 @@ function toBase64Utf8(str) {
   return btoa(binary);
 }
 
+function toBase64Binary(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
 async function githubFetch(path, token, options = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
     ...options,
@@ -35,10 +45,10 @@ export async function fetchRepoFile(path, token) {
   return { content: decoded, sha: data.sha };
 }
 
-export async function commitRepoFile(path, content, message, token) {
+async function putRepoContent(path, base64Content, message, token) {
   let sha;
   try {
-    const existing = await fetchRepoFile(path, token);
+    const existing = await githubFetch(path, token);
     sha = existing.sha;
   } catch {
     sha = undefined;
@@ -49,11 +59,21 @@ export async function commitRepoFile(path, content, message, token) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       message,
-      content: toBase64Utf8(content),
+      content: base64Content,
       branch: BRANCH,
       ...(sha ? { sha } : {}),
     }),
   });
+}
+
+export async function commitRepoFile(path, content, message, token) {
+  await putRepoContent(path, toBase64Utf8(content), message, token);
+}
+
+/** Upload a binary file (e.g. PDF) to the repo. `file` is a browser File/Blob. */
+export async function commitRepoBinary(path, file, message, token) {
+  const buffer = await file.arrayBuffer();
+  await putRepoContent(path, toBase64Binary(buffer), message, token);
 }
 
 export async function verifyGithubToken(token) {
@@ -70,4 +90,7 @@ export async function verifyGithubToken(token) {
 export const CONTENT_PATHS = {
   news: 'website/src/content/news.json',
   blogs: 'website/src/content/cms-blogs.json',
+  blogPdfs: 'website/public/blogs',
+  newsPdfs: 'website/public/news',
+  blogImages: 'website/public/pages/blog-cms',
 };

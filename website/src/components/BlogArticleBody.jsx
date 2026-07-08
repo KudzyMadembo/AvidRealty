@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
 import { FileDown, Clock, Calendar, User, ArrowLeft, FileText } from 'lucide-react';
+import { asset } from '../data/assets';
+
+function resolveImageSrc(src) {
+  if (!src) return '';
+  if (String(src).startsWith('http')) return src;
+  return asset(String(src).replace(/^\//, ''));
+}
 
 function TopTenList({ items }) {
   return (
@@ -46,103 +53,155 @@ function isTopTenContext(sections, index) {
 }
 
 export default function BlogArticleBody({ post }) {
-  const body = post.sections?.length ? post.sections : post.content.split('\n\n').map((text) => ({ type: 'paragraph', text }));
+  const isPdf = Boolean(post.pdf);
+  const teaser = post.teaserParagraphs?.length
+    ? post.teaserParagraphs
+    : (post.sections ?? [])
+        .filter((s) => s.type === 'paragraph' && s.text?.trim())
+        .map((s) => s.text.trim())
+        .slice(0, 2);
+
+  const body = isPdf
+    ? []
+    : post.sections?.length
+      ? post.sections
+      : post.content.split('\n\n').map((text) => ({ type: 'paragraph', text }));
 
   return (
     <div className="blog-article">
-      {post.pdf && (
-        <div className="mb-12 rounded-2xl border border-gold-400/25 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/15">
-              <FileText className="h-6 w-6 text-gold-400" />
+      {isPdf && (
+        <>
+          {teaser.length > 0 && (
+            <div className="mb-10 space-y-4 border-b border-navy-900/10 pb-10">
+              {teaser.map((p) => (
+                <p key={p.slice(0, 48)} className="text-base leading-[1.85] text-navy-800/80 sm:text-lg sm:leading-[1.85]">
+                  {p}
+                </p>
+              ))}
             </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">Avid Analytics</p>
-              <p className="mt-1 font-serif text-xl text-white sm:text-2xl">Full report available</p>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
-                Download the complete outlook with charts, scorecards, and macro analysis as published by our team.
-              </p>
+          )}
+
+          <div className="mb-8 rounded-2xl border border-gold-400/25 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-950 p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-400/15">
+                <FileText className="h-6 w-6 text-gold-400" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">Full Report</p>
+                <p className="mt-1 font-serif text-xl text-white sm:text-2xl">Charts, graphs &amp; complete analysis</p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
+                  Open the PDF below for the full outlook with scorecards, charts, and market data.
+                </p>
+              </div>
             </div>
+            <a
+              href={post.pdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-500 sm:mt-0"
+            >
+              <FileDown className="h-4 w-4" />
+              Open PDF
+            </a>
           </div>
-          <a
-            href={post.pdf}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-500 sm:mt-0"
-          >
-            <FileDown className="h-4 w-4" />
-            Download PDF
-          </a>
-        </div>
+
+          <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm">
+            <iframe
+              title={`${post.title} PDF`}
+              src={`${post.pdf}#view=FitH`}
+              className="h-[75vh] w-full min-h-[520px]"
+            />
+          </div>
+        </>
       )}
 
-      <div className="space-y-1">
-        {body.map((block, index) => {
-          if (block.type === 'quote') {
-            return (
-              <blockquote
-                key={`quote-${index}`}
-                className="relative my-12 overflow-hidden rounded-2xl bg-cream-50 px-8 py-10 sm:px-10"
-              >
-                <div className="absolute left-0 top-0 h-full w-1 bg-gold-400" aria-hidden />
-                <p className="font-serif text-2xl leading-snug text-navy-900 sm:text-3xl sm:leading-snug">
-                  &ldquo;{block.text}&rdquo;
+      {!isPdf && (
+        <div className="space-y-1">
+          {body.map((block, index) => {
+            if (block.type === 'quote') {
+              return (
+                <blockquote
+                  key={`quote-${index}`}
+                  className="relative my-12 overflow-hidden rounded-2xl bg-cream-50 px-8 py-10 sm:px-10"
+                >
+                  <div className="absolute left-0 top-0 h-full w-1 bg-gold-400" aria-hidden />
+                  <p className="font-serif text-2xl leading-snug text-navy-900 sm:text-3xl sm:leading-snug">
+                    &ldquo;{block.text}&rdquo;
+                  </p>
+                  {block.author && (
+                    <footer className="mt-6 text-sm font-medium uppercase tracking-wider text-navy-800/50">
+                      &mdash; {block.author}
+                    </footer>
+                  )}
+                </blockquote>
+              );
+            }
+
+            if (block.type === 'heading') {
+              const isMajor = /Top 10|Scorecard|Status Check|Root Causes|Interest Rates|What does this mean/i.test(block.text);
+              return (
+                <h2
+                  key={`heading-${index}`}
+                  className={`font-serif text-navy-900 ${
+                    isMajor
+                      ? 'mt-14 border-b border-gold-400/30 pb-4 text-2xl sm:mt-16 sm:text-3xl'
+                      : 'pt-10 text-xl sm:text-2xl'
+                  } ${index === 0 ? '!mt-0' : ''}`}
+                >
+                  {block.text}
+                </h2>
+              );
+            }
+
+            if (block.type === 'list') {
+              const premium = block.ordered && block.items.length >= 8 && isTopTenContext(body, index);
+              return (
+                <ListBlock
+                  key={`list-${index}`}
+                  ordered={block.ordered}
+                  items={block.items}
+                  premium={premium}
+                />
+              );
+            }
+
+            if (block.type === 'image' && block.src) {
+              return (
+                <figure key={`img-${index}`} className="my-10 overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm">
+                  <img
+                    src={resolveImageSrc(block.src)}
+                    alt={block.alt || ''}
+                    className="w-full object-cover"
+                    loading="lazy"
+                  />
+                  {block.alt && (
+                    <figcaption className="border-t border-navy-900/6 px-5 py-3 text-sm text-navy-800/55">
+                      {block.alt}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            }
+
+            if (block.type === 'signature') {
+              return (
+                <p key={`sig-${index}`} className="mt-12 border-t border-navy-900/10 pt-8 text-sm italic text-navy-800/55">
+                  {block.text}
                 </p>
-                {block.author && (
-                  <footer className="mt-6 text-sm font-medium uppercase tracking-wider text-navy-800/50">
-                    &mdash; {block.author}
-                  </footer>
-                )}
-              </blockquote>
-            );
-          }
+              );
+            }
 
-          if (block.type === 'heading') {
-            const isMajor = /Top 10|Scorecard|Status Check|Root Causes|Interest Rates|What does this mean/i.test(block.text);
             return (
-              <h2
-                key={`heading-${index}`}
-                className={`font-serif text-navy-900 ${
-                  isMajor
-                    ? 'mt-14 border-b border-gold-400/30 pb-4 text-2xl sm:mt-16 sm:text-3xl'
-                    : 'pt-10 text-xl sm:text-2xl'
-                } ${index === 0 ? '!mt-0' : ''}`}
+              <p
+                key={`p-${index}`}
+                className="py-2 text-base leading-[1.85] text-navy-800/80 sm:text-lg sm:leading-[1.85]"
               >
-                {block.text}
-              </h2>
-            );
-          }
-
-          if (block.type === 'list') {
-            const premium = block.ordered && block.items.length >= 8 && isTopTenContext(body, index);
-            return (
-              <ListBlock
-                key={`list-${index}`}
-                ordered={block.ordered}
-                items={block.items}
-                premium={premium}
-              />
-            );
-          }
-
-          if (block.type === 'signature') {
-            return (
-              <p key={`sig-${index}`} className="mt-12 border-t border-navy-900/10 pt-8 text-sm italic text-navy-800/55">
                 {block.text}
               </p>
             );
-          }
-
-          return (
-            <p
-              key={`p-${index}`}
-              className="py-2 text-base leading-[1.85] text-navy-800/80 sm:text-lg sm:leading-[1.85]"
-            >
-              {block.text}
-            </p>
-          );
-        })}
-      </div>
+          })}
+        </div>
+      )}
     </div>
   );
 }

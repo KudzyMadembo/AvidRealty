@@ -1,19 +1,22 @@
 import { Plus, Trash2, GripVertical } from 'lucide-react';
+import { asset } from '../../data/assets';
 
 const BLOCK_TYPES = [
   { value: 'paragraph', label: 'Paragraph' },
   { value: 'heading', label: 'Heading' },
   { value: 'quote', label: 'Quote' },
   { value: 'list', label: 'List' },
+  { value: 'image', label: 'Image' },
 ];
 
 function emptyBlock(type) {
   if (type === 'list') return { type: 'list', ordered: false, items: [''] };
   if (type === 'quote') return { type: 'quote', text: '', author: '' };
+  if (type === 'image') return { type: 'image', src: '', alt: '' };
   return { type, text: '' };
 }
 
-export default function SectionBuilder({ sections, onChange }) {
+export default function SectionBuilder({ sections, onChange, onImageFile, imagePreviews = {} }) {
   const update = (index, block) => {
     const next = [...sections];
     next[index] = block;
@@ -102,6 +105,43 @@ export default function SectionBuilder({ sections, onChange }) {
                 onChange={(e) => update(index, { ...block, author: e.target.value })}
                 className="w-full rounded-lg border border-navy-900/15 px-3 py-2 text-sm"
                 placeholder="Author (optional)"
+              />
+            </div>
+          ) : block.type === 'image' ? (
+            <div className="space-y-3">
+              {(imagePreviews[index] || block.src) && (
+                <img
+                  src={
+                    imagePreviews[index]
+                    || (String(block.src).startsWith('http') ? block.src : asset(String(block.src).replace(/^\//, '')))
+                  }
+                  alt={block.alt || 'Preview'}
+                  className="max-h-48 w-full rounded-lg border border-navy-900/10 object-cover"
+                />
+              )}
+              <label className="block text-sm text-navy-800/70">
+                Upload image
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file && onImageFile) onImageFile(index, file);
+                  }}
+                  className="mt-1 block w-full text-xs file:mr-3 file:rounded-full file:border-0 file:bg-navy-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+                />
+              </label>
+              <input
+                value={block.alt ?? ''}
+                onChange={(e) => update(index, { ...block, alt: e.target.value })}
+                className="w-full rounded-lg border border-navy-900/15 px-3 py-2 text-sm"
+                placeholder="Alt text (description)"
+              />
+              <input
+                value={block.src ?? ''}
+                onChange={(e) => update(index, { ...block, src: e.target.value })}
+                className="w-full rounded-lg border border-navy-900/15 px-3 py-2 font-mono text-xs"
+                placeholder="pages/blog-cms/photo.jpg (auto-filled on publish)"
               />
             </div>
           ) : (

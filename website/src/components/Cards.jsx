@@ -69,6 +69,12 @@ export default function PropertyCard({ property, exited = false, pipeline = fals
 
 export function FeaturedBlogCard({ post }) {
   const year = post.isoDate?.slice(0, 4) ?? post.date?.slice(-4);
+  const isPdf = Boolean(post.pdf);
+  const teaser = post.teaserParagraphs?.length
+    ? post.teaserParagraphs
+    : post.excerpt
+      ? post.excerpt.split('\n\n').filter(Boolean).slice(0, 2)
+      : [];
 
   return (
     <Link
@@ -91,9 +97,28 @@ export function FeaturedBlogCard({ post }) {
           <span>{post.category}</span>
           {year && <span className="text-navy-800/30">·</span>}
           {year && <span className="text-navy-800/45">{year} Outlook</span>}
+          {isPdf && (
+            <>
+              <span className="text-navy-800/30">·</span>
+              <span className="inline-flex items-center gap-1 text-gold-600">
+                <FileDown className="h-3.5 w-3.5" />
+                PDF report
+              </span>
+            </>
+          )}
         </div>
         <h3 className="mt-4 font-serif text-2xl leading-snug text-navy-900 sm:text-3xl">{post.title}</h3>
-        <p className="mt-4 line-clamp-4 text-base leading-relaxed text-navy-800/65">{post.excerpt}</p>
+        {isPdf && teaser.length > 0 ? (
+          <div className="mt-4 space-y-3">
+            {teaser.map((p) => (
+              <p key={p.slice(0, 40)} className="line-clamp-3 text-base leading-relaxed text-navy-800/65">
+                {p}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-4 line-clamp-4 text-base leading-relaxed text-navy-800/65">{post.excerpt}</p>
+        )}
         <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy-800/45">
           <span>{post.date}</span>
           {post.readMinutes && (
@@ -102,15 +127,9 @@ export function FeaturedBlogCard({ post }) {
               {post.readMinutes} min read
             </span>
           )}
-          {post.pdf && (
-            <span className="inline-flex items-center gap-1 text-gold-600">
-              <FileDown className="h-3.5 w-3.5" />
-              PDF included
-            </span>
-          )}
         </div>
         <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors group-hover:text-gold-600">
-          Read full outlook
+          {isPdf ? 'Read more → full report' : 'Read full outlook'}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </div>
@@ -120,6 +139,12 @@ export function FeaturedBlogCard({ post }) {
 
 export function BlogCard({ post }) {
   const year = post.isoDate?.slice(0, 4) ?? post.date?.slice(-4);
+  const isPdf = Boolean(post.pdf);
+  const teaser = post.teaserParagraphs?.length
+    ? post.teaserParagraphs
+    : post.excerpt
+      ? post.excerpt.split('\n\n').filter(Boolean).slice(0, 2)
+      : [];
 
   return (
     <Link
@@ -138,11 +163,27 @@ export function BlogCard({ post }) {
             {year}
           </span>
         )}
+        {isPdf && (
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-navy-900/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-gold-400">
+            <FileDown className="h-3 w-3" />
+            PDF
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="text-xs font-semibold uppercase tracking-wider text-gold-500">{post.category}</div>
         <h3 className="mt-2 font-serif text-lg leading-snug text-navy-900">{post.title}</h3>
-        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-navy-800/60">{post.excerpt}</p>
+        {isPdf && teaser.length > 0 ? (
+          <div className="mt-3 flex-1 space-y-2">
+            {teaser.map((p) => (
+              <p key={p.slice(0, 40)} className="line-clamp-2 text-sm leading-relaxed text-navy-800/60">
+                {p}
+              </p>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-navy-800/60">{post.excerpt}</p>
+        )}
         <div className="mt-5 flex items-center justify-between border-t border-navy-900/6 pt-4 text-xs text-navy-800/45">
           <span>{post.date}</span>
           <span className="inline-flex items-center gap-3">
@@ -153,7 +194,7 @@ export function BlogCard({ post }) {
               </span>
             )}
             <span className="font-medium text-gold-600 opacity-0 transition-opacity group-hover:opacity-100">
-              Read →
+              Read more →
             </span>
           </span>
         </div>

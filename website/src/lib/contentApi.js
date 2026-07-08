@@ -1,7 +1,7 @@
 import newsData from '../content/news.json';
 import cmsBlogsData from '../content/cms-blogs.json';
-import { commitRepoFile, CONTENT_PATHS, fetchRepoFile } from './github';
-import { normalizeBlogDraft, normalizeNewsDraft } from './contentHelpers';
+import { commitRepoBinary, commitRepoFile, CONTENT_PATHS, fetchRepoFile } from './github';
+import { normalizeBlogDraft, normalizeNewsDraft, safeImageFileName, safePdfFileName } from './contentHelpers';
 
 const DRAFT_NEWS = 'avid_draft_news';
 const DRAFT_BLOGS = 'avid_draft_blogs';
@@ -75,4 +75,30 @@ export async function publishBlogs(items, token, message = 'Update blog via admi
     message,
     token,
   );
+}
+
+/**
+ * Uploads a PDF into website/public/blogs and returns the public path
+ * (e.g. /blogs/My Report.pdf) to store on the blog post.
+ */
+export async function uploadBlogPdf(file, slug, token) {
+  const fileName = safePdfFileName(file.name, slug);
+  const repoPath = `${CONTENT_PATHS.blogPdfs}/${fileName}`;
+  await commitRepoBinary(repoPath, file, `Upload blog PDF: ${fileName}`, token);
+  return `/blogs/${fileName}`;
+}
+
+/** Upload cover/hero image for a blog post → pages/blog-cms/{slug}.jpg */
+export async function uploadBlogImage(file, slug, token) {
+  const fileName = safeImageFileName(file.name, slug);
+  const repoPath = `${CONTENT_PATHS.blogImages}/${fileName}`;
+  await commitRepoBinary(repoPath, file, `Upload blog image: ${fileName}`, token);
+  return `pages/blog-cms/${fileName}`;
+}
+
+export async function uploadNewsPdf(file, id, token) {
+  const fileName = safePdfFileName(file.name, id);
+  const repoPath = `${CONTENT_PATHS.newsPdfs}/${fileName}`;
+  await commitRepoBinary(repoPath, file, `Upload news PDF: ${fileName}`, token);
+  return `/news/${fileName}`;
 }

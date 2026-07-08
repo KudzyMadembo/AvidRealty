@@ -54,6 +54,39 @@ export function createEmptyNews() {
   };
 }
 
+export function safePdfFileName(name, fallbackSlug) {
+  const base = (name || `${fallbackSlug || 'document'}.pdf`)
+    .replace(/[<>:"/\\|?*]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return base.toLowerCase().endsWith('.pdf') ? base : `${base}.pdf`;
+}
+
+export function safeImageFileName(name, fallbackSlug) {
+  const match = String(name || '').match(/\.(jpe?g|png|webp|gif)$/i);
+  const ext = match ? match[0].toLowerCase() : '.jpg';
+  const base = slugify(fallbackSlug || 'cover') || 'cover';
+  return `${base}${ext}`;
+}
+
+/** First two non-empty paragraphs for PDF-sourced teasers on blog cards. */
+export function firstTwoParagraphs(blog) {
+  const fromSections = (blog.sections ?? [])
+    .filter((s) => s.type === 'paragraph' && s.text?.trim())
+    .map((s) => s.text.trim())
+    .slice(0, 2);
+
+  if (fromSections.length) return fromSections;
+
+  const fromContent = String(blog.content ?? '')
+    .split(/\n\n+/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+
+  return fromContent;
+}
+
 export function createEmptyBlog() {
   const isoDate = todayIso();
   return {
@@ -65,6 +98,8 @@ export function createEmptyBlog() {
     category: 'Economic Insights',
     excerpt: '',
     image: 'pages/blog.jpg',
+    pdf: '',
+    entryMode: 'write',
     sections: [{ type: 'paragraph', text: '' }],
     content: '',
     source: 'cms',
@@ -76,12 +111,21 @@ export function normalizeBlogDraft(blog) {
   const sections = blog.sections?.length
     ? blog.sections.filter((s) => {
         if (s.type === 'list') return s.items?.some((i) => i.trim());
+        if (s.type === 'image') return s.src?.trim() || s.alt?.trim();
         return s.text?.trim();
       })
     : paragraphsToSections(blog.content ?? '');
 
   const content = buildPlainFromSections(sections);
-  const excerpt = blog.excerpt?.trim() || `${content.slice(0, 240).trim()}…`;
+  const teaserParas = firstTwoParagraphs({ sections, content });
+  const excerpt =
+    blog.excerpt?.trim()
+    || (teaserParas.length ? teaserParas.join('\n\n') : `${content.slice(0, 240).trim()}…`);
+
+  const pdf = blog.pdf?.trim() || '';
+  const entryMode = blog.entryMode === 'write'
+    ? 'write'
+    : (blog.entryMode === 'pdf' || pdf ? 'pdf' : 'write');
 
   return {
     ...blog,
@@ -89,9 +133,11 @@ export function normalizeBlogDraft(blog) {
     sections,
     content,
     excerpt,
+    pdf: entryMode === 'pdf' ? pdf : '',
+    entryMode,
     isoDate: blog.isoDate || todayIso(),
     date: blog.date || formatDisplayDate(blog.isoDate || todayIso()),
-    source: 'cms',
+    source: entryMode === 'pdf' && pdf ? 'pdf' : 'cms',
   };
 }
 
@@ -101,5 +147,6 @@ export function normalizeNewsDraft(item) {
     id: item.id || `news-${Date.now()}`,
     isoDate: item.isoDate || todayIso(),
     date: item.date || formatDisplayDate(item.isoDate || todayIso()),
+    pdf: item.pdf?.trim() || '',
   };
 }

@@ -73,7 +73,7 @@ export function BlogPost({ slug }) {
     <>
       <BlogArticleHero post={post} />
       <article className="bg-cream-50/50 py-14 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className={`mx-auto px-4 sm:px-6 ${post.pdf ? 'max-w-5xl' : 'max-w-3xl'}`}>
           <BlogArticleBody post={post} />
         </div>
       </article>
