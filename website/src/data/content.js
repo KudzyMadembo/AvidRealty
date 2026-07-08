@@ -483,12 +483,6 @@ export const platformSection = {
     { value: '2,500+', label: 'Apartment Units' },
     { value: '25%+', label: 'Avg Exit IRR' },
   ],
-  gallery: [
-    { src: propertyAssets.reserve, alt: 'The Reserve at Heritage' },
-    { src: propertyAssets.pearl, alt: 'Pearl at Midtown' },
-    { src: propertyAssets.terraces, alt: 'Terraces at Perkins Rowe' },
-    { src: propertyAssets.woodglen, alt: 'Woodglen Village' },
-  ],
   blocks: [
     {
       kicker: 'Who We Are',

@@ -2,7 +2,7 @@ import Button from './Button';
 import { platformSection } from '../data/content';
 
 export default function PlatformSection() {
-  const { title, lead, stats, gallery, blocks } = platformSection;
+  const { title, lead, stats, blocks } = platformSection;
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-cream-50 via-white to-cream-100 py-20 sm:py-28">
@@ -26,26 +26,6 @@ export default function PlatformSection() {
             >
               <div className="font-serif text-3xl text-gold-500 sm:text-4xl">{stat.value}</div>
               <div className="mt-2 text-sm font-medium uppercase tracking-wider text-navy-800/55">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Image gallery */}
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {gallery.map((img, i) => (
-            <div
-              key={img.alt}
-              className={`relative overflow-hidden rounded-2xl shadow-lg ${
-                i === 0 ? 'col-span-2 row-span-2 aspect-[4/3] sm:aspect-auto sm:min-h-[280px]' : 'aspect-[4/3]'
-              }`}
-            >
-              <img
-                src={img.src}
-                alt={img.alt}
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/40 via-transparent to-transparent" />
             </div>
           ))}
         </div>
