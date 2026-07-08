@@ -1,5 +1,7 @@
 import { asset, brandAssets, propertyAssets, pageAssets, teamAssets, webinarAssets } from './assets.js';
 import { blogPostsFromAssets } from './blogPosts.js';
+import newsData from '../content/news.json';
+import cmsBlogsData from '../content/cms-blogs.json';
 
 function cleanBlogContent(content) {
   const markers = [
@@ -28,23 +30,63 @@ const blogDates = {
   '2024-economic-and-multifamily-outlook': 'December 27, 2023',
 };
 
-export const blogPosts = blogPostsFromAssets
-  .map((post) => {
-    const content = cleanBlogContent(post.content);
-    const excerpt =
-      post.excerpt && post.excerpt.length > 40 && post.excerpt !== post.title
-        ? post.excerpt
-        : `${content.slice(0, 240).trim()}…`;
-    return {
-      ...post,
-      date: blogDates[post.slug] ?? post.date,
-      image: pageAssets.blog,
-      pdf: post.pdf ? asset(post.pdf.replace(/^\//, '')) : undefined,
-      excerpt,
-      content,
-    };
-  })
+const blogImages = {
+  '2026-economic-and-multifamily-outlook': pageAssets.blogOutlook2026,
+  '2025-economic-and-multifamily-outlook': pageAssets.blogOutlook2025,
+  '2024-mid-year-economic-and-multifamily-outlook': pageAssets.blogOutlook2024Mid,
+  '2024-economic-and-multifamily-outlook': pageAssets.blogOutlook2024,
+};
+
+function estimateReadMinutes(text) {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(5, Math.round(words / 220));
+}
+
+function resolveBlogImage(post) {
+  if (blogImages[post.slug]) return blogImages[post.slug];
+  if (!post.image) return pageAssets.blog;
+  if (String(post.image).startsWith('http')) return post.image;
+  return asset(String(post.image).replace(/^\//, ''));
+}
+
+function enrichBlogPost(post) {
+  const content = cleanBlogContent(post.content ?? buildPlainFromSections(post.sections));
+  const excerpt =
+    post.excerpt && post.excerpt.length > 40 && post.excerpt !== post.title
+      ? post.excerpt
+      : `${content.slice(0, 240).trim()}…`;
+  return {
+    ...post,
+    date: blogDates[post.slug] ?? post.date,
+    image: resolveBlogImage(post),
+    pdf: post.pdf ? asset(String(post.pdf).replace(/^\//, '')) : undefined,
+    excerpt,
+    content,
+    readMinutes: post.readMinutes ?? estimateReadMinutes(content),
+    source: post.source ?? (post.pdf ? 'pdf' : 'cms'),
+  };
+}
+
+function buildPlainFromSections(sections = []) {
+  return sections
+    .map((s) => {
+      if (s.type === 'heading') return s.text;
+      if (s.type === 'paragraph') return s.text;
+      if (s.type === 'quote') return `“${s.text}”${s.author ? ` — ${s.author}` : ''}`;
+      if (s.type === 'list') return s.items.map((item, i) => (s.ordered ? `${i + 1}. ${item}` : `• ${item}`)).join('\n\n');
+      return '';
+    })
+    .filter(Boolean)
+    .join('\n\n');
+}
+
+export const blogPosts = [...blogPostsFromAssets, ...cmsBlogsData]
+  .map(enrichBlogPost)
   .sort((a, b) => new Date(b.isoDate ?? b.date) - new Date(a.isoDate ?? a.date));
+
+export const newsItems = [...newsData].sort(
+  (a, b) => new Date(b.isoDate ?? b.date) - new Date(a.isoDate ?? a.date),
+);
 
 export const site = {
   name: 'Avid Realty Partners',
@@ -481,13 +523,6 @@ export const investmentOpportunityTypes = [
   { label: 'C', title: 'Avid Realty Partners Promissory Note', description: 'High-yielding promissory note product for qualified investors seeking fixed-income exposure.' },
   { label: 'D', title: '1031 Exchange Opportunities', description: 'Tenant-in-Common (TIC) and DST structures for investors seeking tax-deferred exchange options.' },
   { label: 'E', title: 'Resolute Multifamily Fund I', description: 'Diversified fund vehicle providing exposure to Avid\'s multifamily acquisition pipeline.' },
-];
-
-export const newsItems = [
-  { date: 'December 15, 2022', title: 'Avid Realty Partners Acquires its Next Multifamily Property' },
-  { date: 'November 9, 2021', title: 'Avid Realty, Electra Capital Buy 213-Unit Pearl at Midtown Apartments in Northeast Dallas' },
-  { date: 'July 14, 2020', title: 'Electra Capital & Avid Realty Partners Acquire Multifamily Property in Houston' },
-  { date: 'March 5, 2018', title: 'Firm Capital American Realty Partners & Avid Realty Partners Acquire Multifamily Property in Houston, TX' },
 ];
 
 export const webinarReplays = [

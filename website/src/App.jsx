@@ -17,10 +17,31 @@ import ThinkBig from './pages/ThinkBig';
 import Report from './pages/Report';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import AdminGate from './admin/AdminGate';
+import AdminLayout from './admin/AdminLayout';
+import AdminLogin from './admin/pages/AdminLogin';
+import AdminDashboard from './admin/pages/AdminDashboard';
+import AdminNewsList from './admin/pages/AdminNewsList';
+import AdminNewsEdit from './admin/pages/AdminNewsEdit';
+import AdminBlogList from './admin/pages/AdminBlogList';
+import AdminBlogEdit from './admin/pages/AdminBlogEdit';
+import AdminSettings from './admin/pages/AdminSettings';
 
 export default function App() {
   return (
     <Routes>
+      <Route path="admin/login" element={<AdminLogin />} />
+      <Route path="admin" element={<AdminGate />}>
+        <Route element={<AdminLayout />}>
+          <Route index element={<AdminDashboard />} />
+          <Route path="news" element={<AdminNewsList />} />
+          <Route path="news/:id" element={<AdminNewsEdit />} />
+          <Route path="blogs" element={<AdminBlogList />} />
+          <Route path="blogs/:slug" element={<AdminBlogEdit />} />
+          <Route path="settings" element={<AdminSettings />} />
+        </Route>
+      </Route>
+
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="why-avid" element={<WhyAvid />} />

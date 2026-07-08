@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Building2 } from 'lucide-react';
+import { MapPin, Building2, Clock, FileDown, ArrowRight } from 'lucide-react';
 
 export default function PropertyCard({ property, exited = false, pipeline = false }) {
   const details = [
@@ -67,17 +67,96 @@ export default function PropertyCard({ property, exited = false, pipeline = fals
   );
 }
 
-export function BlogCard({ post }) {
+export function FeaturedBlogCard({ post }) {
+  const year = post.isoDate?.slice(0, 4) ?? post.date?.slice(-4);
+
   return (
-    <Link to={`/blog/${post.slug}`} className="group block overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm transition-shadow hover:shadow-xl">
-      <div className="h-48 overflow-hidden">
-        <img src={post.image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+    <Link
+      to={`/blog/${post.slug}`}
+      className="group grid overflow-hidden rounded-3xl border border-navy-900/10 bg-white shadow-lg transition-shadow hover:shadow-2xl lg:grid-cols-2"
+    >
+      <div className="relative min-h-[280px] overflow-hidden lg:min-h-[420px]">
+        <img
+          src={post.image}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-navy-950/10 lg:to-navy-950/50" />
+        <span className="absolute left-5 top-5 rounded-full bg-gold-400 px-3 py-1 text-xs font-bold uppercase tracking-wider text-navy-950">
+          Latest
+        </span>
       </div>
-      <div className="p-6">
+      <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gold-500">
+          <span>{post.category}</span>
+          {year && <span className="text-navy-800/30">·</span>}
+          {year && <span className="text-navy-800/45">{year} Outlook</span>}
+        </div>
+        <h3 className="mt-4 font-serif text-2xl leading-snug text-navy-900 sm:text-3xl">{post.title}</h3>
+        <p className="mt-4 line-clamp-4 text-base leading-relaxed text-navy-800/65">{post.excerpt}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-navy-800/45">
+          <span>{post.date}</span>
+          {post.readMinutes && (
+            <span className="inline-flex items-center gap-1">
+              <Clock className="h-3.5 w-3.5" />
+              {post.readMinutes} min read
+            </span>
+          )}
+          {post.pdf && (
+            <span className="inline-flex items-center gap-1 text-gold-600">
+              <FileDown className="h-3.5 w-3.5" />
+              PDF included
+            </span>
+          )}
+        </div>
+        <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors group-hover:text-gold-600">
+          Read full outlook
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function BlogCard({ post }) {
+  const year = post.isoDate?.slice(0, 4) ?? post.date?.slice(-4);
+
+  return (
+    <Link
+      to={`/blog/${post.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-xl"
+    >
+      <div className="relative h-52 overflow-hidden">
+        <img
+          src={post.image}
+          alt=""
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+        {year && (
+          <span className="absolute right-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-navy-900 shadow-sm">
+            {year}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6">
         <div className="text-xs font-semibold uppercase tracking-wider text-gold-500">{post.category}</div>
-        <h3 className="mt-2 font-serif text-lg text-navy-900">{post.title}</h3>
-        <p className="mt-2 line-clamp-2 text-sm text-navy-800/60">{post.excerpt}</p>
-        <div className="mt-4 text-xs text-navy-800/40">{post.date} · {post.author}</div>
+        <h3 className="mt-2 font-serif text-lg leading-snug text-navy-900">{post.title}</h3>
+        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-navy-800/60">{post.excerpt}</p>
+        <div className="mt-5 flex items-center justify-between border-t border-navy-900/6 pt-4 text-xs text-navy-800/45">
+          <span>{post.date}</span>
+          <span className="inline-flex items-center gap-3">
+            {post.readMinutes && (
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3 w-3" />
+                {post.readMinutes}m
+              </span>
+            )}
+            <span className="font-medium text-gold-600 opacity-0 transition-opacity group-hover:opacity-100">
+              Read →
+            </span>
+          </span>
+        </div>
       </div>
     </Link>
   );

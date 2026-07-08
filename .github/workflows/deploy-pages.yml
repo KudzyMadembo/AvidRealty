@@ -28,6 +28,7 @@ jobs:
         working-directory: website
         env:
           BASE_PATH: /AvidRealty/
+          VITE_ADMIN_PASSWORD: ${{ secrets.VITE_ADMIN_PASSWORD }}
         run: |
           npm ci
           npm run build

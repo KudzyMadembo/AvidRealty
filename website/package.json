@@ -13,6 +13,8 @@
     "pages": "node scripts/download-page-images.mjs",
     "heroes": "node scripts/download-hero-images.mjs",
     "blogs": "node scripts/extract-pdf-blogs.mjs",
+    "blog-images": "node scripts/download-blog-images.mjs",
+    "blog-images:refresh": "node scripts/download-blog-images.mjs --force",
     "lint": "eslint .",
     "preview": "vite preview"
   },
