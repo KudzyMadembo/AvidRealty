@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { heroSlides, stats, advantages, testimonials, images, aboutOverview } from '../data/content';
+import { heroSlides, stats, advantages, testimonials } from '../data/content';
 import Button from '../components/Button';
 import StatsBar from '../components/StatsBar';
 import Newsletter from '../components/Newsletter';
+import PlatformSection from '../components/PlatformSection';
 import { BarChart3, Shield, Target, MapPin, TrendingUp, Briefcase, Quote } from 'lucide-react';
 
 const icons = { chart: BarChart3, shield: Shield, target: Target, map: MapPin, trending: TrendingUp, briefcase: Briefcase };
@@ -57,28 +58,7 @@ export default function Home() {
 
       <StatsBar stats={stats} />
 
-      <section className="py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
-          <div>
-            <h2 className="font-serif text-3xl text-navy-900 sm:text-4xl">
-              A Real Estate Investment Platform
-            </h2>
-            {aboutOverview.intro.map((paragraph, index) => (
-              <p key={paragraph.slice(0, 48)} className={`leading-relaxed text-navy-800/70 ${index === 0 ? 'mt-6' : 'mt-4'}`}>
-                {paragraph}
-              </p>
-            ))}
-            <Button to="/why-avid" variant="outline" className="mt-8">Learn More</Button>
-          </div>
-          <div className="relative">
-            <img src={images.homePlatform} alt="Luxury multifamily apartment community" className="rounded-2xl shadow-2xl" />
-            <div className="absolute -bottom-6 -left-6 rounded-xl bg-navy-900 p-6 text-white shadow-xl">
-              <div className="font-serif text-3xl text-gold-400">2,500+</div>
-              <div className="text-base text-white/60">Multifamily Units</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PlatformSection />
 
       <section className="bg-cream-100 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">

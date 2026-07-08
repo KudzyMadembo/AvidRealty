@@ -457,6 +457,46 @@ export const aboutOverview = {
   },
 };
 
+export const platformSection = {
+  title: 'A Real Estate Investment Platform',
+  lead: aboutOverview.intro[0],
+  stats: [
+    { value: '$300M+', label: 'Real Estate Acquired' },
+    { value: '2,500+', label: 'Apartment Units' },
+    { value: '25%+', label: 'Avg Exit IRR' },
+  ],
+  gallery: [
+    { src: propertyAssets.reserve, alt: 'The Reserve at Heritage' },
+    { src: propertyAssets.pearl, alt: 'Pearl at Midtown' },
+    { src: propertyAssets.terraces, alt: 'Terraces at Perkins Rowe' },
+    { src: propertyAssets.woodglen, alt: 'Woodglen Village' },
+  ],
+  blocks: [
+    {
+      kicker: 'Who We Are',
+      title: 'Institutional-Quality Acquisitions',
+      body: aboutOverview.intro[1],
+      image: propertyAssets.reserve,
+      imageAlt: 'Institutional-quality multifamily community',
+    },
+    {
+      kicker: 'How We Invest',
+      title: 'Buy Well, Execute Intensively',
+      body: aboutOverview.intro[2],
+      image: propertyAssets.pearl,
+      imageAlt: 'Multifamily property in a high-growth market',
+      reverse: true,
+    },
+    {
+      kicker: 'Partner With Us',
+      title: 'Investment Opportunities',
+      body: aboutOverview.intro[3],
+      image: propertyAssets.auxo,
+      imageAlt: 'Avid Realty Partners portfolio property',
+    },
+  ],
+};
+
 export const whyAvidContent = {
   strategicAdvantages:
     'Avid offers a variety of strategic advantages: Seasoned management team; Institutional-quality asset management and operations; Alignment between sponsor and investors, with meaningful sponsor co-investment; Laser focus on buying assets at attractive cost bases; and Radical integrity with Transparency.',
