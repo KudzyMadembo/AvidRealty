@@ -10,7 +10,7 @@ export default function Layout() {
       <SEO />
       <ScrollToTop />
       <Navbar />
-      <main className="flex-1 pt-[108px]">
+      <main className="flex-1 pt-[7.25rem] sm:pt-[7.5rem]">
         <Outlet />
       </main>
       <Footer />

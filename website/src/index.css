@@ -25,10 +25,20 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   @apply bg-cream-50 font-sans text-[18px] leading-relaxed text-navy-900 antialiased;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@layer base {
+  img {
+    max-width: 100%;
+  }
 }
 
 /* Bump paragraph copy +2px (including utility-sized text) */

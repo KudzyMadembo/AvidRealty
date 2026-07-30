@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FileDown, Clock, Calendar, User, ArrowLeft, FileText } from 'lucide-react';
 import { asset } from '../data/assets';
+import OptimizedImage from './OptimizedImage';
 
 function resolveImageSrc(src) {
   if (!src) return '';
@@ -53,6 +55,7 @@ function isTopTenContext(sections, index) {
 }
 
 export default function BlogArticleBody({ post }) {
+  const [showPdf, setShowPdf] = useState(false);
   const isPdf = Boolean(post.pdf);
   const teaser = post.teaserParagraphs?.length
     ? post.teaserParagraphs
@@ -90,28 +93,40 @@ export default function BlogArticleBody({ post }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">Full Report</p>
                 <p className="mt-1 font-serif text-xl text-white sm:text-2xl">Charts, graphs &amp; complete analysis</p>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
-                  Open the PDF below for the full outlook with scorecards, charts, and market data.
+                  Open the PDF for the full outlook with scorecards, charts, and market data.
                 </p>
               </div>
             </div>
-            <a
-              href={post.pdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-500 sm:mt-0"
-            >
-              <FileDown className="h-4 w-4" />
-              Open PDF
-            </a>
+            <div className="mt-5 flex flex-col gap-3 sm:mt-0 sm:flex-row">
+              <a
+                href={post.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-500"
+              >
+                <FileDown className="h-4 w-4" />
+                Open PDF
+              </a>
+              <button
+                type="button"
+                onClick={() => setShowPdf((v) => !v)}
+                className="hidden shrink-0 items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 md:inline-flex"
+              >
+                {showPdf ? 'Hide preview' : 'Preview in page'}
+              </button>
+            </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm">
-            <iframe
-              title={`${post.title} PDF`}
-              src={`${post.pdf}#view=FitH`}
-              className="h-[75vh] w-full min-h-[520px]"
-            />
-          </div>
+          {showPdf && (
+            <div className="mb-8 hidden overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm md:block">
+              <iframe
+                title={`${post.title} PDF`}
+                src={`${post.pdf}#view=FitH`}
+                className="h-[75vh] w-full min-h-[520px]"
+                loading="lazy"
+              />
+            </div>
+          )}
         </>
       )}
 
@@ -167,15 +182,17 @@ export default function BlogArticleBody({ post }) {
 
             if (block.type === 'image' && block.src) {
               return (
-                <figure key={`img-${index}`} className="my-10 overflow-hidden rounded-2xl border border-navy-900/10 bg-white shadow-sm">
-                  <img
+                <figure key={`img-${index}`} className="my-10 overflow-hidden rounded-2xl border border-navy-900/10 bg-cream-100 shadow-sm">
+                  <OptimizedImage
                     src={resolveImageSrc(block.src)}
                     alt={block.alt || ''}
-                    className="w-full object-cover"
-                    loading="lazy"
+                    imgClassName="w-full object-cover object-center"
+                    width={1200}
+                    height={750}
+                    sizes="(max-width: 768px) 100vw, 768px"
                   />
                   {block.alt && (
-                    <figcaption className="border-t border-navy-900/6 px-5 py-3 text-sm text-navy-800/55">
+                    <figcaption className="border-t border-navy-900/6 bg-white px-5 py-3 text-sm text-navy-800/55">
                       {block.alt}
                     </figcaption>
                   )}
@@ -208,17 +225,20 @@ export default function BlogArticleBody({ post }) {
 
 export function BlogArticleHero({ post }) {
   return (
-    <section className="relative min-h-[52vh] overflow-hidden bg-navy-950">
-      <img
+    <section className="relative min-h-[46svh] overflow-hidden bg-navy-950 sm:min-h-[52vh]">
+      <OptimizedImage
         src={post.image}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0"
+        imgClassName="h-full w-full object-cover object-center"
         loading="eager"
-        decoding="async"
         fetchPriority="high"
+        width={1600}
+        height={900}
+        sizes="100vw"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/80 to-navy-900/40" />
-      <div className="relative mx-auto flex min-h-[52vh] max-w-4xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16">
+      <div className="relative mx-auto flex min-h-[46svh] max-w-4xl flex-col justify-end px-4 pb-10 pt-24 sm:min-h-[52vh] sm:px-6 sm:pb-16 sm:pt-28">
         <Link
           to="/blog"
           className="mb-6 inline-flex w-fit items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-gold-400"

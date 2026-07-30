@@ -76,7 +76,8 @@ export function PhoneLink({ className = '' }) {
       className={`flex items-center gap-1.5 hover:text-gold-400 ${className}`}
     >
       <Phone className="h-3.5 w-3.5 shrink-0" />
-      <span>{site.phone}</span>
+      <span className="hidden min-[380px]:inline">{site.phone}</span>
+      <span className="min-[380px]:hidden">Call</span>
     </a>
   );
 }

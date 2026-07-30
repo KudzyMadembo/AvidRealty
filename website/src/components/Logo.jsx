@@ -27,8 +27,8 @@ export default function Logo({ variant = 'full', size = 'md', className = '' }) 
       src={asset('logo.png')}
       alt={`${site.name} logo`}
       className={`${sizes[size] ?? sizes.md} object-contain ${className}`}
-      width={180}
-      height={120}
+      width={420}
+      height={199}
       loading="eager"
       decoding="async"
     />

@@ -16,15 +16,21 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="bg-navy-950 text-white/80">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-sm sm:px-6">
-          <div className="flex items-center gap-4">
-            <PhoneLink />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 text-xs sm:gap-4 sm:px-6 sm:text-sm">
+          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+            <PhoneLink className="shrink-0" />
             <SocialLinks className="hidden sm:flex" />
           </div>
-          <div className="flex items-center gap-4">
-            <Link to="/research" className="hover:text-gold-400">Research</Link>
-            <a href={site.investorPortal} target="_blank" rel="noopener noreferrer" className="rounded-full bg-white/10 px-3 py-1 hover:bg-white/20">
-              Investor Portal
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <Link to="/research" className="hidden hover:text-gold-400 sm:inline">Research</Link>
+            <a
+              href={site.investorPortal}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] hover:bg-white/20 sm:px-3 sm:text-sm"
+            >
+              <span className="sm:hidden">Portal</span>
+              <span className="hidden sm:inline">Investor Portal</span>
             </a>
           </div>
         </div>

@@ -15,6 +15,7 @@
     "blogs": "node scripts/extract-pdf-blogs.mjs",
     "blog-images": "node scripts/download-blog-images.mjs",
     "blog-images:refresh": "node scripts/download-blog-images.mjs --force",
+    "optimize": "node scripts/optimize-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

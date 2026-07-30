@@ -1,0 +1,9 @@
+{
+  "siteDomain": "avidrealtypartners.com",
+  "certArn": "arn:aws:acm:us-east-1:022267197910:certificate/0b4d2b45-9c64-4020-87b0-73e8918f1675",
+  "oacId": "E2QJVCSAKCKXEL",
+  "bucket": "avidrealtypartners-site-022267197910",
+  "url": "https://d3x0lr2nj2q78.cloudfront.net/",
+  "domain": "d3x0lr2nj2q78.cloudfront.net",
+  "distId": "E3TOG6X3FJPOQN"
+}
