@@ -323,7 +323,7 @@ export const currentInvestments = [
 export const exitedInvestments = [
   { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: propertyAssets.woodglen },
   { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: propertyAssets.broadmoor },
-  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.regency },
+  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.spanishLake },
 ];
 
 export const otherExits = [
@@ -427,11 +427,24 @@ export const jeffFeldmanBio = {
   ],
 };
 
+export const jamesMacqueenBio = {
+  name: 'James H. MacQueen',
+  title: 'Head of Business Development',
+  credentials: 'MBA',
+  image: teamAssets.jamesMacqueen,
+  paragraphs: [
+    'James MacQueen serves as Head of Business Development for Avid Realty Partners, leading the firm\'s strategic growth initiatives, business development, acquisitions sourcing, and relationships with investors, brokers, lenders, and operating partners nationwide.',
+    'James brings more than 35 years of leadership experience across commercial real estate, banking, private equity, and asset management. Throughout his career, he has managed real estate portfolios exceeding $2 billion and held senior leadership positions with Nelson Partners, PEG Companies, Carter Validus, FirstMerit Bank, KeyBank Real Estate Capital, and GE Capital Real Estate. His experience spans acquisitions, asset management, lending, development, operations, and investment management.',
+    'James earned a Bachelor of Arts in Economics and History from Duke University and an MBA in Finance and Real Estate from Rice University\'s Jones Graduate School of Business. He is based in Salt Lake City, Utah.',
+  ],
+};
+
 export const team = [
   { name: 'Craig Berger', title: 'Founder & Chief Executive Officer', image: teamAssets.craig, bio: craigBergerBio },
   { name: 'Mary Tucker', title: 'Chief Financial Officer', image: teamAssets.maryTucker, bio: maryTuckerBio },
   { name: 'Eddy Boudiwan', title: 'Partner & Head of Asset Management', image: teamAssets.eddyBoudiwan, imagePosition: '50% 30%', imageScale: 1.4, bio: eddyBoudiwanBio },
   { name: 'Luis Hernandez', title: 'Chief Acquisitions Officer', image: teamAssets.luisHernandez, imagePosition: '42% 32%', imageScale: 1.4, bio: luisHernandezBio },
+  { name: 'James H. MacQueen', title: 'Head of Business Development', image: teamAssets.jamesMacqueen, bio: jamesMacqueenBio },
   { name: 'Jeffrey Feldman', title: 'Vice President – Asset Management & Property Operations', image: teamAssets.jeffFeldman, imagePosition: '50% 8%', bio: jeffFeldmanBio },
   { name: 'Omar Moreno', title: 'Senior Acquisition Analyst', image: teamAssets.omarMoreno, bio: omarMorenoBio },
 ];
@@ -496,15 +509,15 @@ export const platformSection = {
       kicker: 'Who We Are',
       title: 'Institutional-Quality Acquisitions',
       body: aboutOverview.intro[1],
-      image: propertyAssets.reserve,
-      imageAlt: 'Institutional-quality multifamily community',
+      image: pageAssets.institutionalQualityAcquisitions,
+      imageAlt: 'Terraces at Perkins Rowe in Baton Rouge, Louisiana',
     },
     {
       kicker: 'How We Invest',
       title: 'Buy Well, Execute Intensively',
       body: aboutOverview.intro[2],
-      image: propertyAssets.pearl,
-      imageAlt: 'Multifamily property in a high-growth market',
+      image: pageAssets.buyWellExecuteIntensively,
+      imageAlt: 'Pool and amenities at an Avid multifamily community',
       reverse: true,
     },
     {

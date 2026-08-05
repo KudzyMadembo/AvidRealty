@@ -17,6 +17,7 @@ export const propertyAssets = {
   pines: asset(`${portfolioDir}/pines-at-woodcreek.jpg`),
   regency: asset(`${portfolioDir}/regency-st-louis.jpg`),
   reserve: asset('properties/The Reserve at Heritage/reserve-at-heritage.jpg'),
+  spanishLake: asset('properties/The Reserve at Spanish Lake/reserve-at-spanish-lake.jpg'),
   terraces: asset(`${portfolioDir}/terraces-perkins-rowe.jpg`),
   woodglen: asset('properties/Woodglen Village/front 07-06-26.jpg'),
   broadmoor: asset('properties/Breadmore/broadmoor.jpg'),
@@ -41,6 +42,8 @@ export const pageAssets = {
   news: asset('pages/news.jpg'),
   contact: asset('pages/contact.jpg'),
   research: asset('pages/research.jpg'),
+  institutionalQualityAcquisitions: asset('pages/institutional-quality-acquisitions.jpg'),
+  buyWellExecuteIntensively: asset('pages/buy-well-execute-intensively.jpg'),
   homePlatform: asset('pages/home-platform.jpg'),
   homeHero1: asset('pages/home-hero-1.jpg'),
   homeHero2: asset('pages/home-hero-2.jpg'),
@@ -55,6 +58,7 @@ export const teamAssets = {
   luisHernandez: asset('team/luis-hernandez.png'),
   omarMoreno: asset('team/omar-moreno.jpg'),
   jeffFeldman: asset('team/jeff-feldman.png'),
+  jamesMacqueen: asset('team/james-macqueen.png'),
 };
 
 export const webinarAssets = {
