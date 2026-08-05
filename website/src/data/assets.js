@@ -59,6 +59,7 @@ export const teamAssets = {
   omarMoreno: asset('team/omar-moreno.jpg'),
   jeffFeldman: asset('team/jeff-feldman.png'),
   jamesMacqueen: asset('team/james-macqueen.png'),
+  kudzaiMadembo: asset('team/kudzai-madembo.png'),
 };
 
 export const webinarAssets = {

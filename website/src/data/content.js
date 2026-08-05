@@ -439,6 +439,17 @@ export const jamesMacqueenBio = {
   ],
 };
 
+export const kudzaiMademboBio = {
+  name: 'Kudzai Madembo',
+  title: 'Analyst – AI & Technology Integration',
+  image: teamAssets.kudzaiMadembo,
+  paragraphs: [
+    'Kudzai Madembo joined Avid Realty Partners as an Analyst – AI & Technology Integration, where he supports the firm\'s adoption of artificial intelligence, data analytics, workflow automation, and technology-driven business processes. Working across multiple departments, Kudzai helps identify opportunities to improve operational efficiency, enhance decision-making, and develop technology solutions that support acquisitions, asset management, and corporate operations.',
+    'Prior to joining Avid, Kudzai worked as a Full Stack Developer, designing and deploying web applications, developing databases, and delivering software solutions for startups and small businesses. His experience spans software development, cloud technologies, business intelligence, data visualization, and systems integration, with expertise in Python, JavaScript, SQL, Tableau, Power BI, AWS, and Oracle Cloud. He has also developed analytical projects involving algorithmic trading, predictive modeling, and financial data analysis.',
+    'Kudzai is currently pursuing a Master of Science in Data Analytics and Visualization at Yeshiva University\'s Katz School of Science and Health and earned a Bachelor of Science (Honors) in Computer Science from the University of Zimbabwe. He is an AWS Certified Solutions Architect – Associate and a member of the Association for Computing Machinery (ACM).',
+  ],
+};
+
 export const team = [
   { name: 'Craig Berger', title: 'Founder & Chief Executive Officer', image: teamAssets.craig, bio: craigBergerBio },
   { name: 'Mary Tucker', title: 'Chief Financial Officer', image: teamAssets.maryTucker, bio: maryTuckerBio },
@@ -447,6 +458,7 @@ export const team = [
   { name: 'James H. MacQueen', title: 'Head of Business Development', image: teamAssets.jamesMacqueen, bio: jamesMacqueenBio },
   { name: 'Jeffrey Feldman', title: 'Vice President – Asset Management & Property Operations', image: teamAssets.jeffFeldman, imagePosition: '50% 8%', bio: jeffFeldmanBio },
   { name: 'Omar Moreno', title: 'Senior Acquisition Analyst', image: teamAssets.omarMoreno, bio: omarMorenoBio },
+  { name: 'Kudzai Madembo', title: 'Analyst – AI & Technology Integration', image: teamAssets.kudzaiMadembo, bio: kudzaiMademboBio },
 ];
 
 export const culturePillars = [
