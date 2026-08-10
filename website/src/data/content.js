@@ -323,7 +323,7 @@ export const currentInvestments = [
 export const exitedInvestments = [
   { name: 'Woodglen Village', location: 'Houston, TX', type: 'Multifamily', units: 250, yearBuilt: 2000, acquired: 'January 2020', sold: 'February 2022', irr: '28.0%', period: 'Jan 2020 – Feb 2022', image: propertyAssets.woodglen },
   { name: 'The Broadmoor', location: 'Houston, TX', type: 'Multifamily', units: 235, yearBuilt: 1984, acquired: 'February 2018', sold: 'April 2022', irr: '43.9%', period: 'Feb 2018 – Apr 2022', image: propertyAssets.broadmoor },
-  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.regency },
+  { name: 'The Reserve at Spanish Lake', location: 'St. Louis, MO', type: 'Multifamily', units: 75, yearBuilt: 1985, acquired: 'January 2019', sold: 'October 2020', irr: '70.6%', period: 'Jan 2019 – Oct 2020', image: propertyAssets.spanishLake },
 ];
 
 export const otherExits = [
@@ -346,13 +346,13 @@ export const trackRecordDeals = [
 
 export const craigBergerBio = {
   name: 'Craig Berger',
-  title: 'Founder & CEO',
+  title: 'Founder & Chief Executive Officer',
   credentials: 'CFA, CPA',
   image: teamAssets.craig,
   paragraphs: [
-    'Craig has been an active real estate investor for 15 years, and founded Avid Realty Partners in 2015 to deploy capital across Multifamily Apartment, Net Lease, and other assets. Avid Realty\'s portfolio includes the acquisition of 2,000 apartment and hotel doors in targeted growth markets across the US totaling over $300M of acquisition value. The firm has seven full-cycle exits with a weighted average 25% IRR across its exited deals.',
-    'Before founding Avid Realty Partners, Craig spent more than a decade as a highly acclaimed semiconductor equity research analyst at Smith Barney Citigroup and FBR Capital Markets where he serviced leading hedge and mutual fund clients, won multiple awards, and was one of CNBC\'s go-to semiconductor market experts with over 75 TV appearances.',
-    'In his free time, Craig enjoys spending time with family and friends, exercising in the gym, practicing yoga, eating at NYC\'s many fine restaurants, cooking, seeing live music, making music, traveling, scuba diving, and occasionally playing golf.',
+    'Craig Berger is the Founder and Chief Executive Officer of Avid Realty Partners, where he oversees corporate strategy, capital formation, acquisitions, asset management, and investor relations. Since founding Avid Realty Partners in 2015, Craig has led the acquisition of approximately 2,500 multifamily apartment and hotel units representing more than $300 million in total acquisition value across high-growth markets throughout the United States. Under his leadership, the firm has successfully completed seven full-cycle investments, generating a weighted average project-level internal rate of return (IRR) of approximately 25%.',
+    'Prior to founding Avid, Craig spent more than a decade on Wall Street as a nationally recognized equity research analyst covering the global semiconductor industry. He held senior research positions at Smith Barney Citigroup and FBR Capital Markets, where he advised many of the world\'s leading institutional investors, including hedge funds, mutual funds, and pension managers. Craig earned multiple industry awards for his research and became a frequent CNBC contributor, appearing more than 75 times as an expert on technology markets and the semiconductor industry. Previous to Wall Street, Craig held several corporate finance roles at Intel Corporation.',
+    'Craig is both a Chartered Financial Analyst (CFA) charterholder and a Certified Public Accountant (CPA, inactive status), bringing a disciplined institutional investment approach to capital allocation, underwriting, risk management, and long-term value creation across Avid\'s real estate and insurance platforms.',
   ],
   links: {
     linkedin: { label: 'LinkedIn here', href: 'https://www.linkedin.com/in/craig-berger1/' },
@@ -369,63 +369,96 @@ export const maryTuckerBio = {
   title: 'Chief Financial Officer',
   image: teamAssets.maryTucker,
   paragraphs: [
-    'Mary Tucker joined Avid Realty Partners in 2022. Mary is a passionate and driven senior executive in the multifamily real estate industry with nearly two decades of experience across conventional and affordable multifamily deals, including tax credit development projects. She has specialized in accounting and financial operations of construction, development, nonprofit and property management companies. Mary is an expert in creating and implementing SOPs and KPIs. As Chief Financial Officer, Mary\'s primary role is to oversee property and partnership accounting, corporate accounting & finance, human resources and risk management. She also supports the Avid Realty team by providing transformational leadership and coaching.',
-    'Mary holds a BS in Accounting and an MBA in Healthcare Administration from Ohio University. She is pursuing a doctoral degree from Liberty University in Strategic Leadership, with an expected completion in 2023. Mary and her husband reside in Columbus OH, and have two sons Mike and Jordan. She enjoys golfing, and is active in her local LPGA amateur league.',
+    'Mary Tucker serves as Chief Financial Officer of Avid Realty Partners, where she oversees corporate finance, property and partnership accounting, financial reporting, human resources, risk management, and operational controls. She plays a key leadership role in strengthening the firm\'s financial infrastructure while supporting acquisitions, asset management, and long-term strategic growth.',
+    'Mary brings nearly two decades of executive leadership experience across conventional and affordable multifamily housing, construction, development, tax credit communities, and property management. Prior to joining Avid Realty Partners in 2022, she served as Chief Operations Executive and previously Chief Financial Officer and Chief Operating Officer of KBK National Real Estate Development & Property Management, where she led finance, accounting, operations, and organizational development initiatives. She also founded Executive Elite Consulting, advising real estate companies and nonprofit organizations on financial management, governance, organizational strategy, and operational excellence. In addition, Mary has served as an adjunct accounting professor, reflecting her passion for developing future business leaders.',
+    'Throughout her career, Mary has developed expertise in financial operations, internal controls, process improvement, and organizational leadership. She is recognized for implementing scalable operating procedures, developing key performance metrics, building high-performing teams, and creating financial systems that support disciplined growth and operational excellence.',
+    'Mary earned a Bachelor of Science in Accounting and an MBA in Healthcare Administration from Ohio University. She also completed doctoral studies in Strategic Leadership at Liberty University. She resides in the Columbus, Ohio area with her husband and family and enjoys golf and community involvement.',
   ],
 };
 
 export const eddyBoudiwanBio = {
   name: 'Eddy Boudiwan',
-  title: 'Executive Managing Director and Head of Real Estate',
+  title: 'Partner & Head of Asset Management',
   image: teamAssets.eddyBoudiwan,
   imagePosition: '50% 30%',
   imageScale: 1.4,
   paragraphs: [
-    'Eddy Boudiwan joined Avid Realty Partners in 2023. As both a partner and employee, Eddy Boudiwan has performed a range of functions including Asset Management, Capital Markets, and others at private and publicly traded companies. Eddy Boudiwan is an action-oriented, results-driven leader with 20 years experience in Investments, divestitures, and Asset Management exceeding $2 Billion of assets spanning across 11,000 rental units & ~ 500,000 Square feet of Commercial Real Estate.',
-    'In his previous role as Head of Multifamily at Firm Capital, a $4 Billion enterprise value Firm, Eddy led Equity and Debt investments across Private and Publicly traded funds. He oversaw a $1 Billion Real Estate Portfolio with Geographies in FL, GA, TX, NJ, CT, NY, MD, and cities in Canada including Toronto. Eddy direct managerial oversight of a Team consisting of 35 staff members and colleagues. Eddy\'s intensive focus on asset management execution and managing the minute details of running multifamily properties is evident to those who work with him and in looking at portfolio-level financial results.',
+    'Eddy Boudiwan joined Avid Realty Partners in 2023 and serves as Partner and Head of Asset Management. He is responsible for asset management, portfolio strategy, operational execution, capital improvements, and investment performance across the firm\'s multifamily portfolio. Eddy works closely with acquisitions, property management teams, and capital partners to maximize operating performance and long-term investor returns.',
+    'Eddy brings more than 20 years of institutional real estate experience spanning acquisitions, dispositions, asset management, and operations across both private and publicly traded real estate platforms. Throughout his career, he has participated in the investment and management of more than $2 billion of real estate assets, including approximately 6,000 apartment units and over 500,000 square feet of commercial properties.',
+    'Prior to joining Avid, Eddy served as President & Chief Operating Officer, Real Estate Operations – USA, and previously Head of Multifamily Investments & Asset Management at Firm Capital, a diversified real estate investment platform with more than $5 billion of assets under management. In those roles, he oversaw a U.S. multifamily portfolio approaching $1 billion across numerous markets, led multidisciplinary operating teams, and directed asset management, property management, acquisitions, financing, and capital improvement initiatives.',
+    'Eddy is recognized for his disciplined operating approach, detailed asset management expertise, and ability to improve property performance through strategic planning, operational execution, and data-driven decision making. His experience across acquisitions, capital markets, and day-to-day property operations provides Avid with a comprehensive perspective on creating long-term value for investors.',
   ],
 };
 
 export const luisHernandezBio = {
   name: 'Luis Hernandez',
-  title: 'Chief Acquisition Officer',
+  title: 'Chief Acquisitions Officer',
+  credentials: 'MBA',
   image: teamAssets.luisHernandez,
   imagePosition: '42% 32%',
   imageScale: 1.4,
   paragraphs: [
-    'Luis Hernandez joined Avid Realty Partners in 2020. Luis is head of acquisitions at Avid Realty Partners and is responsible for sourcing and underwriting multifamily apartment and other commercial realty deals. He regularly underwrites more than 600 multifamily apartment opportunities per year, oversees other team members\' underwriting, and is a legitimate expert in analyzing and acquiring multifamily apartment deals. Luis has also overseen and driven the closing process for four multifamily acquisitions totaling $215M of value, and three property dispositions totaling $80M of value. Luis supports company Principals by assisting with financial analysis, asset management duties, and a variety of other ad hoc tasks.',
-    'Luis obtained his MBA from Nicholls State University, and his Bachelors in Civil Engineering from Louisiana State University. Luis currently resides with his Fiancé in Toronto Ontario. In his free time he enjoys hiking, exercising, reading, playing the guitar and exploring Canada.',
+    'Luis Hernandez joined Avid Realty Partners in 2020 and serves as Chief Acquisitions Officer. He leads the firm\'s acquisitions platform, overseeing investment sourcing, underwriting, due diligence, transaction execution, and acquisition strategy across multifamily and other commercial real estate investments. Working closely with the executive team, Luis evaluates hundreds of investment opportunities annually while directing underwriting standards and investment committee analyses for prospective acquisitions.',
+    'Since joining Avid, Luis has played a central role in the acquisition and disposition of institutional-quality multifamily assets across the United States. He has helped lead the underwriting of more than 600 investment opportunities each year and has managed the execution of acquisitions totaling approximately $215 million in value, along with dispositions exceeding $80 million. His responsibilities span financial modeling, market analysis, debt evaluation, due diligence, contract negotiations, and closing coordination, while also supporting portfolio asset management and strategic planning. Public company announcements have highlighted Luis as a key member of Avid\'s acquisition team on several significant transactions.',
+    'Luis combines a technical engineering background with institutional-quality financial analysis, allowing him to evaluate investment opportunities from both quantitative and operational perspectives. Prior to joining Avid, he developed experience in engineering and project-oriented disciplines that continue to inform his analytical approach to real estate investing. He earned an MBA from Nicholls State University and a Bachelor of Science in Civil Engineering from Louisiana State University (LSU).',
   ],
 };
 
 export const omarMorenoBio = {
   name: 'Omar Moreno',
-  title: 'Acquisitions Analyst',
+  title: 'Senior Acquisition Analyst',
   image: teamAssets.omarMoreno,
   paragraphs: [
-    'Omar Moreno joined Avid Realty Partners in 2022. Omar is a full-time Avid Realty Partners analyst responsible for sourcing and underwriting multifamily apartment and other commercial realty deals. His analytical skills, adaptability, discipline, and attention to detail enable topflight execution in sourcing new opportunities.',
-    'Prior to Avid Realty Partners, Omar worked at firms including Banco Multiva, Banco Santander, CHG Meridian, and Financiamiento Integral. Omar graduated from the Universidad de Las Americas, AC (Mexico City) where he obtained his Bachelor of Business Administration degree. He also obtained an Online Business Management specialization from Harvard Business School sponsored by ProMexico (a governmental agency focused on Mexico\'s imports & exports).',
+    'Omar Moreno joined Avid Realty Partners in 2022 and serves as Senior Acquisition Analyst. He is responsible for sourcing, underwriting, and evaluating multifamily apartment and commercial real estate investment opportunities across the United States. Working closely with the acquisitions team, Omar performs financial modeling, market analysis, debt evaluation, due diligence, and investment underwriting, helping identify attractive opportunities and support the firm\'s disciplined investment process.',
+    'Prior to joining Avid, Omar built more than 17 years of experience in commercial banking, corporate finance, equipment leasing, and investment analysis. He held finance and lending roles with Banco Multiva, Banco Santander, CHG Meridian, and Financiamiento Integral, where he developed expertise in credit analysis, commercial underwriting, financial structuring, and portfolio management across a broad range of industries. His institutional finance background provides valuable perspective in evaluating both the operational and financial characteristics of prospective investments.',
+    'Omar earned a Bachelor of Business Administration from Universidad de Las Américas in Mexico City and completed Harvard Business School Online\'s Business Management specialization through ProMéxico. He combines strong financial discipline, analytical rigor, and attention to detail with a collaborative approach that supports Avid Realty Partners\' acquisition and investment strategy.',
   ],
 };
 
 export const jeffFeldmanBio = {
   name: 'Jeffrey Feldman',
-  title: 'Multifamily Operations & Asset Management',
+  title: 'Vice President – Asset Management & Property Operations',
   image: teamAssets.jeffFeldman,
   imagePosition: '50% 8%',
   paragraphs: [
-    'Jeffrey Feldman joined Avid Realty Partners in 2020. Jeff focuses full-time on asset management for Avid Realty Partners where he wears many hats including overseeing renovations, maintenance operations, staffing, regulatory compliance, tenant relations, and others. Jeff, along with partner Craig Berger, have purchased three multifamily properties and a small portfolio of single family homes totaling over 300 units in St. Louis, MO. The team has improved and renovated these properties, repositioned the assets, and ramped cash flow while improving the living experience of our 500+ Residents.',
-    'Outside of real estate, Jeff enjoys spending time with family, teaching skiing part time in the winter, gardening, swimming, and playing golf, among other activities.',
+    'Jeffrey Feldman joined Avid Realty Partners in 2020 and leads the firm\'s asset management and property operations initiatives throughout the Midwest portfolio. Working closely with the executive team, Jeff is responsible for executing business plans designed to improve property performance, enhance resident satisfaction, and maximize long-term asset value. His responsibilities include capital improvement projects, renovations, maintenance operations, staffing, regulatory compliance, vendor management, budgeting, and day-to-day operational oversight.',
+    'Since joining Avid, Jeff has played an integral role in the acquisition, repositioning, and management of the firm\'s St. Louis portfolio. Together with Avid\'s leadership team, he has helped oversee the renovation and operational improvement of more than 300 apartment units and single-family rental homes, implementing value-add capital programs, improving operational efficiencies, strengthening resident experience, and driving meaningful increases in occupancy, cash flow, and long-term property value.',
+    'Jeff brings a practical, hands-on management style developed through leadership roles spanning operations, accounting, sales, and customer service. He is recognized for his ability to solve operational challenges, lead on-site teams, manage construction and renovation projects, and execute complex business plans with discipline and attention to detail. His focus on operational excellence and accountability makes him an important contributor to Avid Realty Partners\' investment and asset management platform.',
+  ],
+};
+
+export const jamesMacqueenBio = {
+  name: 'James H. MacQueen',
+  title: 'Head of Business Development',
+  credentials: 'MBA',
+  image: teamAssets.jamesMacqueen,
+  paragraphs: [
+    'James MacQueen serves as Head of Business Development for Avid Realty Partners, leading the firm\'s strategic growth initiatives, business development, acquisitions sourcing, and relationships with investors, brokers, lenders, and operating partners nationwide.',
+    'James brings more than 35 years of leadership experience across commercial real estate, banking, private equity, and asset management. Throughout his career, he has managed real estate portfolios exceeding $2 billion and held senior leadership positions with Nelson Partners, PEG Companies, Carter Validus, FirstMerit Bank, KeyBank Real Estate Capital, and GE Capital Real Estate. His experience spans acquisitions, asset management, lending, development, operations, and investment management.',
+    'James earned a Bachelor of Arts in Economics and History from Duke University and an MBA in Finance and Real Estate from Rice University\'s Jones Graduate School of Business. He is based in Salt Lake City, Utah.',
+  ],
+};
+
+export const kudzaiMademboBio = {
+  name: 'Kudzai Madembo',
+  title: 'Analyst – AI & Technology Integration',
+  image: teamAssets.kudzaiMadembo,
+  paragraphs: [
+    'Kudzai Madembo joined Avid Realty Partners as an Analyst – AI & Technology Integration, where he supports the firm\'s adoption of artificial intelligence, data analytics, workflow automation, and technology-driven business processes. Working across multiple departments, Kudzai helps identify opportunities to improve operational efficiency, enhance decision-making, and develop technology solutions that support acquisitions, asset management, and corporate operations.',
+    'Prior to joining Avid, Kudzai worked as a Full Stack Developer, designing and deploying web applications, developing databases, and delivering software solutions for startups and small businesses. His experience spans software development, cloud technologies, business intelligence, data visualization, and systems integration, with expertise in Python, JavaScript, SQL, Tableau, Power BI, AWS, and Oracle Cloud. He has also developed analytical projects involving algorithmic trading, predictive modeling, and financial data analysis.',
+    'Kudzai is currently pursuing a Master of Science in Data Analytics and Visualization at Yeshiva University\'s Katz School of Science and Health and earned a Bachelor of Science (Honors) in Computer Science from the University of Zimbabwe. He is an AWS Certified Solutions Architect – Associate and a member of the Association for Computing Machinery (ACM).',
   ],
 };
 
 export const team = [
   { name: 'Craig Berger', title: 'Founder & Chief Executive Officer', image: teamAssets.craig, bio: craigBergerBio },
   { name: 'Mary Tucker', title: 'Chief Financial Officer', image: teamAssets.maryTucker, bio: maryTuckerBio },
-  { name: 'Eddy Boudiwan', title: 'Executive Managing Director and Head of Real Estate', image: teamAssets.eddyBoudiwan, imagePosition: '50% 30%', imageScale: 1.4, bio: eddyBoudiwanBio },
-  { name: 'Luis Hernandez', title: 'Chief Acquisition Officer', image: teamAssets.luisHernandez, imagePosition: '42% 32%', imageScale: 1.4, bio: luisHernandezBio },
-  { name: 'Jeff Feldman', title: 'Multifamily Operations & Asset Management', image: teamAssets.jeffFeldman, imagePosition: '50% 8%', bio: jeffFeldmanBio },
-  { name: 'Omar Moreno', title: 'Acquisitions Analyst', image: teamAssets.omarMoreno, bio: omarMorenoBio },
+  { name: 'Eddy Boudiwan', title: 'Partner & Head of Asset Management', image: teamAssets.eddyBoudiwan, imagePosition: '50% 30%', imageScale: 1.4, bio: eddyBoudiwanBio },
+  { name: 'Luis Hernandez', title: 'Chief Acquisitions Officer', image: teamAssets.luisHernandez, imagePosition: '42% 32%', imageScale: 1.4, bio: luisHernandezBio },
+  { name: 'James H. MacQueen', title: 'Head of Business Development', image: teamAssets.jamesMacqueen, bio: jamesMacqueenBio },
+  { name: 'Jeffrey Feldman', title: 'Vice President – Asset Management & Property Operations', image: teamAssets.jeffFeldman, imagePosition: '50% 8%', bio: jeffFeldmanBio },
+  { name: 'Omar Moreno', title: 'Senior Acquisition Analyst', image: teamAssets.omarMoreno, bio: omarMorenoBio },
+  { name: 'Kudzai Madembo', title: 'Analyst – AI & Technology Integration', image: teamAssets.kudzaiMadembo, bio: kudzaiMademboBio },
 ];
 
 export const culturePillars = [
@@ -488,15 +521,15 @@ export const platformSection = {
       kicker: 'Who We Are',
       title: 'Institutional-Quality Acquisitions',
       body: aboutOverview.intro[1],
-      image: propertyAssets.reserve,
-      imageAlt: 'Institutional-quality multifamily community',
+      image: pageAssets.institutionalQualityAcquisitions,
+      imageAlt: 'Terraces at Perkins Rowe in Baton Rouge, Louisiana',
     },
     {
       kicker: 'How We Invest',
       title: 'Buy Well, Execute Intensively',
       body: aboutOverview.intro[2],
-      image: propertyAssets.pearl,
-      imageAlt: 'Multifamily property in a high-growth market',
+      image: pageAssets.buyWellExecuteIntensively,
+      imageAlt: 'Pool and amenities at an Avid multifamily community',
       reverse: true,
     },
     {
