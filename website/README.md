@@ -4,6 +4,8 @@ Production website: <https://avidrealtypartners.com>
 
 This is a React 19 single-page application built with Vite and Tailwind CSS. For ownership, access, publishing, deployment, recovery, and maintenance procedures, read [`../WEBSITE_HANDOFF.md`](../WEBSITE_HANDOFF.md) before making production changes.
 
+Approved staff who use the content-admin screens should read [`ADMIN_USER_MANUAL.md`](ADMIN_USER_MANUAL.md). Technical setup notes remain in [`ADMIN.md`](ADMIN.md).
+
 ## Local development
 
 Requirements: Node.js 22 and npm.

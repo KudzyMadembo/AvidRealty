@@ -1,5 +1,7 @@
 # Content Admin
 
+For the complete staff-facing instructions, read [`ADMIN_USER_MANUAL.md`](ADMIN_USER_MANUAL.md). This file contains the shorter technical setup reference.
+
 Your boss can publish **news** and **blog posts** at:
 
 **`/admin`** → `https://avidrealtypartners.com/admin`
