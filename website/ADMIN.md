@@ -2,7 +2,7 @@
 
 Your boss can publish **news** and **blog posts** at:
 
-**`/admin`** → e.g. `https://kudzymadembo.github.io/AvidRealty/admin`
+**`/admin`** → `https://avidrealtypartners.com/admin`
 
 ## Accounts
 
@@ -13,7 +13,7 @@ Two logins are supported:
 | **Admin** | Admin | `VITE_ADMIN_PASSWORD` |
 | **Craig** | Craig | `VITE_CRAIG_PASSWORD` |
 
-Passwords are **never stored in plaintext**. On first sign-in (and when defaults are used), the site derives a **salted PBKDF2-SHA-256** hash and keeps only that hash in the browser. Each user can change their password in **Settings → Change password**.
+Changed passwords are stored as salted PBKDF2-SHA-256 hashes in that browser. However, this is a frontend-only convenience gate: build-time `VITE_*` default values are delivered in browser JavaScript and must not be treated as secrets. The fine-grained GitHub token is the actual authorization for publishing. Each user can change their browser-local password in **Settings → Change password**.
 
 ## One-time setup
 
@@ -52,8 +52,11 @@ The token is stored in the browser session only (not on any server).
 1. Sign in at `/admin` as **Admin** or **Craig**
 2. Create or edit **News** or **Blog Posts**
 3. Click **Publish live** (or **Publish all** from the list page)
-4. GitHub Actions rebuilds the site (~2 minutes)
-5. Changes appear on the live site
+4. GitHub Actions rebuilds the GitHub Pages copy (~2 minutes)
+5. Deploy the same commit to AWS with `infra/aws/deploy.ps1` (Windows) or `infra/aws/deploy.sh` (macOS/Linux)
+6. Verify the change at `https://avidrealtypartners.com`
+
+> **Important:** The company domain is hosted on AWS. Publishing here commits to GitHub, but the current GitHub workflow deploys only the separate GitHub Pages copy. Until an AWS deployment workflow is added, a manual AWS deployment is required for the company domain.
 
 ## Changing passwords
 
@@ -78,3 +81,6 @@ The new password is hashed and stored only on that browser. Other people / other
 - Changed passwords live in `localStorage` on that machine — clearing site data resets to env defaults after rebuild
 - Revoke GitHub tokens when someone leaves the team
 - The admin URL is not linked from the public site — bookmark it for internal use
+- Never store confidential data in frontend environment variables
+- Use a short-lived fine-grained GitHub token limited to this repository and clear it after publishing
+- Read `../WEBSITE_HANDOFF.md` for ownership, deployment, recovery, and current security limitations
